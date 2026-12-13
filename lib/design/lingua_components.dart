@@ -650,7 +650,7 @@ class LeagueBadge extends StatelessWidget {
     'aigle': LinguaPalette.gold500,
     'mouflon': LinguaPalette.garnet400,
     'cheval': LinguaPalette.ember500,
-    'faucon': LinguaPalette.blue400,
+    'faucon': Color(0xFF2A8FE0), // couleur de ligue : reste bleue
   };
 
   @override

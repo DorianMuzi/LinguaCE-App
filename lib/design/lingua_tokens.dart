@@ -174,10 +174,10 @@ class LinguaTokens extends ThemeExtension<LinguaTokens> {
     surfaceSunken: LinguaPalette.navy900,
     surfaceFeature: LinguaPalette.blueTint,
     surfaceInput: LinguaPalette.navy850,
-    surfaceGlass: Color(0x8C072742),
-    surfaceGlassStrong: Color(0xB80A3052),
+    surfaceGlass: Color(0x8C1A3222),
+    surfaceGlassStrong: Color(0xB81D3524),
     glassEdge: Color(0x29FFFFFF),
-    glassBorder: Color(0x249BD0F5),
+    glassBorder: Color(0x24B9E3B0),
     outline: LinguaPalette.navy550,
     outlineSubtle: Color(0x0FFFFFFF),
     outlineStrong: Color(0x1FFFFFFF),
@@ -185,15 +185,15 @@ class LinguaTokens extends ThemeExtension<LinguaTokens> {
     accentSoft: LinguaPalette.blue200,
     accentStrong: LinguaPalette.blue600,
     accentFill: LinguaPalette.blue500,
-    accentTint: Color(0x2E0078D4),
-    accentTintStrong: Color(0x4D0078D4),
+    accentTint: Color(0x3D4CA857),
+    accentTintStrong: Color(0x5C4CA857),
     onAccent: Color(0xFFFFFFFF),
     textAccent: LinguaPalette.blue300,
-    textPrimary: Color(0xFFEAF2F8),
-    textSecondary: Color(0xFFC4D5E3),
-    textTertiary: Color(0xFF92ABBE),
-    textFaint: Color(0xFF7E99B0),
-    success: LinguaPalette.green400,
+    textPrimary: Color(0xFFEAF4E6),
+    textSecondary: Color(0xFFC4D9C3),
+    textTertiary: Color(0xFF9DB79E),
+    textFaint: Color(0xFF8BA68D),
+    success: Color(0xFF4FE0A6),
     // Rouge d'ENCRE (texte, icônes, bordures) : le grenat 400 tombait à
     // 2,2:1 sur les cartes. Les aplats d'erreur (snackbars) prennent `garnet`.
     danger: Color(0xFFFF7A6B),
@@ -218,7 +218,7 @@ class LinguaTokens extends ThemeExtension<LinguaTokens> {
       BoxShadow(color: Color(0x8C000000), blurRadius: 44, offset: Offset(0, 16)),
     ],
     glowAccent: [
-      BoxShadow(color: Color(0x470078D4), blurRadius: 30, offset: Offset(0, 10)),
+      BoxShadow(color: Color(0x472E8539), blurRadius: 30, offset: Offset(0, 10)),
     ],
     glowEmber: [
       BoxShadow(color: Color(0x73FF6B35), blurRadius: 22),
@@ -233,31 +233,31 @@ class LinguaTokens extends ThemeExtension<LinguaTokens> {
 
   // ── Thème CLAIR — sol papier, la rampe navy passe en texte ─────────────
   static const LinguaTokens light = LinguaTokens(
-    surfaceBase: Color(0xFFF7F9FB),
-    surfaceRaised: Color(0xFFEFF3F7),
-    surfaceSunken: Color(0xFFE4EBF2),
-    surfaceFeature: Color(0xFFE8F2FB),
+    surfaceBase: Color(0xFFF8FAF0),
+    surfaceRaised: Color(0xFFEEF3E6),
+    surfaceSunken: Color(0xFFE3ECDB),
+    surfaceFeature: Color(0xFFE7F2E1),
     surfaceInput: Color(0xFFFFFFFF),
     surfaceGlass: Color(0x9EFFFFFF),
     surfaceGlassStrong: Color(0xD1FFFFFF),
     glassEdge: Color(0xD9FFFFFF),
-    glassBorder: Color(0x1A001529),
-    outline: Color(0xFFD2DEE9),
-    outlineSubtle: Color(0x17001529),
-    outlineStrong: Color(0x29001529),
+    glassBorder: Color(0x1A16261B),
+    outline: Color(0xFFD3DFCB),
+    outlineSubtle: Color(0x1716261B),
+    outlineStrong: Color(0x2916261B),
     accent: LinguaPalette.blue500,
-    accentSoft: Color(0xFFD9EAF9),
+    accentSoft: Color(0xFFDBEBD3),
     accentStrong: LinguaPalette.blue700,
     accentFill: LinguaPalette.blue500,
-    accentTint: Color(0x1F0078D4),
-    accentTintStrong: Color(0x380078D4),
+    accentTint: Color(0x1F2A7A35),
+    accentTintStrong: Color(0x382A7A35),
     onAccent: Color(0xFFFFFFFF),
-    textAccent: LinguaPalette.blue600,
-    textPrimary: Color(0xFF001529),
-    textSecondary: Color(0xFF23415A),
-    textTertiary: Color(0xFF4C6A85),
-    textFaint: Color(0xFF516B84),
-    success: Color(0xFF17703F), // ≥ 4,5:1 sur toutes les surfaces claires
+    textAccent: Color(0xFF21612A),
+    textPrimary: Color(0xFF16261B),
+    textSecondary: Color(0xFF31473A),
+    textTertiary: Color(0xFF4A6050),
+    textFaint: Color(0xFF4E6553),
+    success: Color(0xFF0A6E4D), // ≥ 4,5:1 sur toutes les surfaces claires
     danger: LinguaPalette.garnet500,
     dangerHover: Color(0xFF6E1A12),
     // Les rampes de marque ne bougent pas : seuls le texte et les icônes
@@ -266,29 +266,29 @@ class LinguaTokens extends ThemeExtension<LinguaTokens> {
     gold: LinguaPalette.gold500,
     garnet: LinguaPalette.garnet500,
     steel: LinguaPalette.steel500,
-    switchTrack: Color(0xFFD2DEE9),
+    switchTrack: Color(0xFFD3DFCB),
     istang: LinguaPalette.garnet500,
     istangJewel: Color(0xFFB87A1C),
     shadowSm: [
-      BoxShadow(color: Color(0x0F001529), blurRadius: 2, offset: Offset(0, 1)),
+      BoxShadow(color: Color(0x0F16261B), blurRadius: 2, offset: Offset(0, 1)),
     ],
     shadowMd: [
-      BoxShadow(color: Color(0x1A001529), blurRadius: 18, offset: Offset(0, 6)),
+      BoxShadow(color: Color(0x1A16261B), blurRadius: 18, offset: Offset(0, 6)),
     ],
     shadowLg: [
-      BoxShadow(color: Color(0x24001529), blurRadius: 34, offset: Offset(0, 14)),
+      BoxShadow(color: Color(0x2416261B), blurRadius: 34, offset: Offset(0, 14)),
     ],
     shadowFloat: [
-      BoxShadow(color: Color(0x29001529), blurRadius: 40, offset: Offset(0, 16)),
+      BoxShadow(color: Color(0x2916261B), blurRadius: 40, offset: Offset(0, 16)),
     ],
     glowAccent: [
-      BoxShadow(color: Color(0x2E0078D4), blurRadius: 26, offset: Offset(0, 10)),
+      BoxShadow(color: Color(0x2E2A7A35), blurRadius: 26, offset: Offset(0, 10)),
     ],
     glowEmber: [
       BoxShadow(color: Color(0x52FF6B35), blurRadius: 20),
     ],
     heroGradient: LinearGradient(
-      colors: [Color(0xFFE8F2FB), Color(0xFFF7F9FB)],
+      colors: [Color(0xFFE7F2E1), Color(0xFFF8FAF0)],
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
     ),
@@ -458,25 +458,27 @@ class LinguaTokens extends ThemeExtension<LinguaTokens> {
 class LinguaPalette {
   LinguaPalette._();
 
-  // Sol navy
-  static const Color navy900 = Color(0xFF00101D);
-  static const Color navy850 = Color(0xFF001321);
-  static const Color navy800 = Color(0xFF001529);
-  static const Color navy700 = Color(0xFF04203A);
-  static const Color navy650 = Color(0xFF072742);
-  static const Color navy600 = Color(0xFF0A3052);
-  static const Color navy550 = Color(0xFF173F5F);
-  static const Color navy500 = Color(0xFF21506E);
+  // Palette LinguaCE : celle de Chechen Latin Script (vert, crème, bleu-vert).
+  // Les noms « navy » (sols) et « blue » (interaction) sont restés.
+  // Sol sombre
+  static const Color navy900 = Color(0xFF0A150E);
+  static const Color navy850 = Color(0xFF0D1A11);
+  static const Color navy800 = Color(0xFF101F15);
+  static const Color navy700 = Color(0xFF152A1C);
+  static const Color navy650 = Color(0xFF1A3222);
+  static const Color navy600 = Color(0xFF1D3524);
+  static const Color navy550 = Color(0xFF2F4D37);
+  static const Color navy500 = Color(0xFF3E6248);
 
-  // Bleu d'interaction
-  static const Color blue200 = Color(0xFF9BD0F5);
-  static const Color blue300 = Color(0xFF4FA8E8);
-  static const Color blue400 = Color(0xFF2A8FE0);
-  static const Color blue500 = Color(0xFF0078D4);
-  static const Color blue600 = Color(0xFF0063B1);
-  static const Color blue700 = Color(0xFF0A4E85);
-  static const Color blueTint = Color(0xFF06283F);
-  static const Color blueTint2 = Color(0xFF0B3A5C);
+  // Vert d'interaction
+  static const Color blue200 = Color(0xFFB9E3B0);
+  static const Color blue300 = Color(0xFF86D080);
+  static const Color blue400 = Color(0xFF4CA857);
+  static const Color blue500 = Color(0xFF2E8539);
+  static const Color blue600 = Color(0xFF256E2F);
+  static const Color blue700 = Color(0xFF1C5A26);
+  static const Color blueTint = Color(0xFF16341E);
+  static const Color blueTint2 = Color(0xFF1F4A2B);
 
   // Feu et ornement
   static const Color ember500 = Color(0xFFFF6B35);
