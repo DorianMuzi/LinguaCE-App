@@ -29,7 +29,9 @@ android {
         applicationId = "com.linguace.lingua_ce"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        // Le plugin `record` (Studio de prononciation) exige l'API 23 (Android 6.0)
+        // au minimum : en dessous, la fusion des manifestes échoue.
+        minSdk = maxOf(flutter.minSdkVersion, 23)
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
