@@ -74,7 +74,7 @@ class _LinguaCEAppState extends State<LinguaCEApp> {
       builder: (context, _) {
         return MaterialApp(
           navigatorKey: rootNavigatorKey,
-          title: 'LinguaCE',
+          title: 'LinguaCE App',
           debugShowCheckedModeBanner: false,
           theme: LinguaTheme.light(),
           darkTheme: LinguaTheme.dark(),

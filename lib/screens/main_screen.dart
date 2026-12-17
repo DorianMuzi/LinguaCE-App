@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../design/lingua_components.dart';
 import '../design/lingua_tokens.dart';
 import '../i18n/app_strings.dart';
 import '../i18n/locale_controller.dart';
@@ -137,6 +138,7 @@ class _MainScreenState extends State<MainScreen> {
     final t = context.tokens;
     return AppBar(
       backgroundColor: t.surfaceBase,
+      bottom: const RoseStripe(),
       elevation: 0,
       // Hamburger explicite : taper sur le logo ouvrait le drawer, mais
       // personne ne devine cette affordance — l'icône standard la rend
@@ -157,19 +159,9 @@ class _MainScreenState extends State<MainScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Text(
-                  'Lingua',
+                LinguaWordmark(
                   style: GoogleFonts.cormorantGaramond(
-                    color: t.textPrimary,
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                Text(
-                  'CE',
-                  style: GoogleFonts.cormorantGaramond(
-                    color: t.accent,
-                    fontSize: 22,
+                    fontSize: 21,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -178,7 +170,7 @@ class _MainScreenState extends State<MainScreen> {
           ),
         ],
       ),
-      leadingWidth: 168,
+      leadingWidth: 188,
       title: _currentIndex == 0
           ? null
           : Text(

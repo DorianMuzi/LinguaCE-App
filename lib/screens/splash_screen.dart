@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../design/lingua_components.dart';
 import '../design/lingua_tokens.dart';
 import '../i18n/app_strings.dart';
 import '../services/password_recovery.dart';
@@ -144,10 +145,8 @@ class _SplashScreenState extends State<SplashScreen>
                   position: _textSlide,
                   child: Column(
                     children: [
-                      Text(
-                        'LinguaCE',
+                      LinguaWordmark(
                         style: GoogleFonts.jetBrainsMono(
-                          color: t.accent,
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 3,

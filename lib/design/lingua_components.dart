@@ -875,3 +875,50 @@ class _MedallionRing extends CustomPainter {
   bool shouldRepaint(_MedallionRing old) =>
       old.ring != ring || old.jewel != jewel;
 }
+
+/// La bande rose-rouge de Chechen Latin Script, sous les en-têtes.
+///
+/// À poser dans `AppBar(bottom: const RoseStripe())`. Décorative : exclue de
+/// l'accessibilité.
+class RoseStripe extends StatelessWidget implements PreferredSizeWidget {
+  const RoseStripe({super.key});
+
+  @override
+  Size get preferredSize => const Size.fromHeight(3);
+
+  @override
+  Widget build(BuildContext context) => const ExcludeSemantics(
+        child: SizedBox(
+          height: 3,
+          width: double.infinity,
+          child: ColoredBox(color: LinguaPalette.rose500),
+        ),
+      );
+}
+
+/// Le nom de l'application : « Lingua » en vert, « CE App » en couleur foncée
+/// du texte, pour que « CE App » ressorte.
+///
+/// `style` porte la police, la taille et la graisse ; seules les couleurs sont
+/// posées ici, d'après les jetons du thème courant.
+class LinguaWordmark extends StatelessWidget {
+  const LinguaWordmark({super.key, required this.style, this.textAlign});
+
+  final TextStyle style;
+  final TextAlign? textAlign;
+
+  static const name = 'LinguaCE App';
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Text.rich(
+      TextSpan(children: [
+        TextSpan(text: 'Lingua', style: style.copyWith(color: t.accent)),
+        TextSpan(text: 'CE App', style: style.copyWith(color: t.textPrimary)),
+      ]),
+      textAlign: textAlign,
+      semanticsLabel: name,
+    );
+  }
+}

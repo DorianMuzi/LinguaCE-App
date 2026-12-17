@@ -11,7 +11,7 @@
     <!-- Studio : enregistrement des prononciations par les locuteurs natifs. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <application
-        android:label="LinguaCE"
+        android:label="LinguaCE App"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

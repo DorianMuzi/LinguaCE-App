@@ -468,7 +468,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                 fontSize: 14,
                                 fontStyle: FontStyle.italic),
                             code: GoogleFonts.jetBrainsMono(
-                                color: t.accentStrong,
+                                color: t.codeInk,
                                 fontSize: 12,
                                 backgroundColor: t.surfaceSunken),
                             codeblockDecoration: BoxDecoration(

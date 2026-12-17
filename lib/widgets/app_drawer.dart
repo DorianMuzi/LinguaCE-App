@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../design/lingua_components.dart';
 import '../main.dart' show themeController;
 import '../design/lingua_tokens.dart';
 import '../design/lingua_scale.dart';
@@ -129,18 +130,9 @@ class _AppDrawerState extends State<AppDrawer> {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: t.surfaceRaised,
         shape: const RoundedRectangleBorder(borderRadius: LinguaRadius.rLg),
-        title: Row(children: [
-          Text('Lingua',
-              style: GoogleFonts.oswald(
-                  color: t.textPrimary,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold)),
-          Text('CE',
-              style: GoogleFonts.oswald(
-                  color: t.accent,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold)),
-        ]),
+        title: LinguaWordmark(
+            style: GoogleFonts.oswald(
+                fontSize: 20, fontWeight: FontWeight.bold)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -195,18 +187,9 @@ class _AppDrawerState extends State<AppDrawer> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(children: [
-                    Text('Lingua',
-                        style: GoogleFonts.oswald(
-                            color: t.textPrimary,
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold)),
-                    Text('CE',
-                        style: GoogleFonts.oswald(
-                            color: t.accent,
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold)),
-                  ]),
+                  LinguaWordmark(
+                      style: GoogleFonts.oswald(
+                          fontSize: 28, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 4),
                   Text(tr('drawer.tagline'),
                       style: GoogleFonts.jetBrainsMono(
@@ -357,7 +340,7 @@ class _AppDrawerState extends State<AppDrawer> {
 
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
-              child: Text('LinguaCE v1.0.0',
+              child: Text('LinguaCE App v1.0.0',
                   style: GoogleFonts.jetBrainsMono(
                       color: t.textTertiary, fontSize: 11)),
             ),

@@ -174,10 +174,10 @@ class LinguaTokens extends ThemeExtension<LinguaTokens> {
     surfaceSunken: LinguaPalette.navy900,
     surfaceFeature: LinguaPalette.blueTint,
     surfaceInput: LinguaPalette.navy850,
-    surfaceGlass: Color(0x8C1A3222),
-    surfaceGlassStrong: Color(0xB81D3524),
+    surfaceGlass: Color(0x8C262219),
+    surfaceGlassStrong: Color(0xB82A261F),
     glassEdge: Color(0x29FFFFFF),
-    glassBorder: Color(0x24B9E3B0),
+    glassBorder: Color(0x24F2EBD6),
     outline: LinguaPalette.navy550,
     outlineSubtle: Color(0x0FFFFFFF),
     outlineStrong: Color(0x1FFFFFFF),
@@ -189,10 +189,10 @@ class LinguaTokens extends ThemeExtension<LinguaTokens> {
     accentTintStrong: Color(0x5C4CA857),
     onAccent: Color(0xFFFFFFFF),
     textAccent: LinguaPalette.blue300,
-    textPrimary: Color(0xFFEAF4E6),
-    textSecondary: Color(0xFFC4D9C3),
-    textTertiary: Color(0xFF9DB79E),
-    textFaint: Color(0xFF8BA68D),
+    textPrimary: Color(0xFFF3EEDD),
+    textSecondary: Color(0xFFD8D1BD),
+    textTertiary: Color(0xFFB3AB95),
+    textFaint: Color(0xFFA39B85),
     success: Color(0xFF4FE0A6),
     // Rouge d'ENCRE (texte, icônes, bordures) : le grenat 400 tombait à
     // 2,2:1 sur les cartes. Les aplats d'erreur (snackbars) prennent `garnet`.
@@ -233,16 +233,16 @@ class LinguaTokens extends ThemeExtension<LinguaTokens> {
 
   // ── Thème CLAIR — sol papier, la rampe navy passe en texte ─────────────
   static const LinguaTokens light = LinguaTokens(
-    surfaceBase: Color(0xFFF8FAF0),
-    surfaceRaised: Color(0xFFEEF3E6),
-    surfaceSunken: Color(0xFFE3ECDB),
-    surfaceFeature: Color(0xFFE7F2E1),
-    surfaceInput: Color(0xFFFFFFFF),
-    surfaceGlass: Color(0x9EFFFFFF),
-    surfaceGlassStrong: Color(0xD1FFFFFF),
+    surfaceBase: Color(0xFFEFEBDD),
+    surfaceRaised: Color(0xFFFAF7EC),
+    surfaceSunken: Color(0xFFEAE4D0),
+    surfaceFeature: Color(0xFFF5F5B8),
+    surfaceInput: Color(0xFFFFFEF2),
+    surfaceGlass: Color(0x9EFFFEF2),
+    surfaceGlassStrong: Color(0xD1FFFEF2),
     glassEdge: Color(0xD9FFFFFF),
     glassBorder: Color(0x1A16261B),
-    outline: Color(0xFFD3DFCB),
+    outline: Color(0xFFD8D1B8),
     outlineSubtle: Color(0x1716261B),
     outlineStrong: Color(0x2916261B),
     accent: LinguaPalette.blue500,
@@ -266,7 +266,7 @@ class LinguaTokens extends ThemeExtension<LinguaTokens> {
     gold: LinguaPalette.gold500,
     garnet: LinguaPalette.garnet500,
     steel: LinguaPalette.steel500,
-    switchTrack: Color(0xFFD3DFCB),
+    switchTrack: Color(0xFFD8D1B8),
     istang: LinguaPalette.garnet500,
     istangJewel: Color(0xFFB87A1C),
     shadowSm: [
@@ -288,7 +288,7 @@ class LinguaTokens extends ThemeExtension<LinguaTokens> {
       BoxShadow(color: Color(0x52FF6B35), blurRadius: 20),
     ],
     heroGradient: LinearGradient(
-      colors: [Color(0xFFE7F2E1), Color(0xFFF8FAF0)],
+      colors: [Color(0xFFF5F5B8), Color(0xFFEFEBDD)],
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
     ),
@@ -301,10 +301,15 @@ class LinguaTokens extends ThemeExtension<LinguaTokens> {
   /// texte sur du papier il tombe sous 3:1. Utiliser CE getter dès que l'or
   /// porte un caractère. En clair, assombri pour tenir 4,5:1 (AA texte normal)
   /// jusque sur `surfaceSunken` — vérifié par `test/contrast_test.dart`.
-  Color get goldInk => isDark ? gold : const Color(0xFF8C5D12);
+  Color get goldInk => isDark ? gold : const Color(0xFF855811);
 
   /// Même règle pour la flamme.
   Color get emberInk => isDark ? ember : const Color(0xFFB33A10);
+
+  /// Encre des extraits de code (exemples de Naxçi) : posée sur `surfaceSunken`.
+  /// En sombre, le vert d'interaction foncé y était illisible ; on prend sa
+  /// version claire.
+  Color get codeInk => isDark ? accentSoft : accentStrong;
 
   @override
   LinguaTokens copyWith({
@@ -458,17 +463,17 @@ class LinguaTokens extends ThemeExtension<LinguaTokens> {
 class LinguaPalette {
   LinguaPalette._();
 
-  // Palette LinguaCE : celle de Chechen Latin Script (vert, crème, bleu-vert).
+  // Palette LinguaCE : celle de Chechen Latin Script (vert, beige, rose-rouge).
   // Les noms « navy » (sols) et « blue » (interaction) sont restés.
-  // Sol sombre
-  static const Color navy900 = Color(0xFF0A150E);
-  static const Color navy850 = Color(0xFF0D1A11);
-  static const Color navy800 = Color(0xFF101F15);
-  static const Color navy700 = Color(0xFF152A1C);
-  static const Color navy650 = Color(0xFF1A3222);
-  static const Color navy600 = Color(0xFF1D3524);
-  static const Color navy550 = Color(0xFF2F4D37);
-  static const Color navy500 = Color(0xFF3E6248);
+  // Sol sombre (brun chaud, plus de vert-noir)
+  static const Color navy900 = Color(0xFF0F0D0A);
+  static const Color navy850 = Color(0xFF13110E);
+  static const Color navy800 = Color(0xFF171512);
+  static const Color navy700 = Color(0xFF1F1C17);
+  static const Color navy650 = Color(0xFF262219);
+  static const Color navy600 = Color(0xFF2A261F);
+  static const Color navy550 = Color(0xFF433D31);
+  static const Color navy500 = Color(0xFF5A5242);
 
   // Vert d'interaction
   static const Color blue200 = Color(0xFFB9E3B0);
@@ -477,8 +482,12 @@ class LinguaPalette {
   static const Color blue500 = Color(0xFF2E8539);
   static const Color blue600 = Color(0xFF256E2F);
   static const Color blue700 = Color(0xFF1C5A26);
-  static const Color blueTint = Color(0xFF16341E);
-  static const Color blueTint2 = Color(0xFF1F4A2B);
+  static const Color blueTint = Color(0xFF262716);
+  static const Color blueTint2 = Color(0xFF2E3219);
+
+  // Rose-rouge de Chechen Latin Script : la bande sous les en-têtes.
+  static const Color rose500 = Color(0xFFEC3E66);
+  static const Color rose400 = Color(0xFFF2688A);
 
   // Feu et ornement
   static const Color ember500 = Color(0xFFFF6B35);

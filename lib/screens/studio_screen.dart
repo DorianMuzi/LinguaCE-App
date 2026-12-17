@@ -294,6 +294,7 @@ class _StudioScreenState extends State<StudioScreen> {
           backgroundColor: t.surfaceBase,
           appBar: AppBar(
             backgroundColor: t.surfaceBase,
+            bottom: const RoseStripe(),
             leading: IconButton(
               icon: Icon(Icons.arrow_back_ios_new_rounded, color: t.textPrimary),
               tooltip: tr('common.back'),

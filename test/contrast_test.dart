@@ -39,6 +39,7 @@ void main() {
       'textAccent': t.textAccent,
       'goldInk': t.goldInk,
       'emberInk': t.emberInk,
+      'codeInk': t.codeInk,
       'danger': t.danger,
       'success': t.success,
     };

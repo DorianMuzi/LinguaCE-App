@@ -99,16 +99,9 @@ class _DesignShowcaseScreenState extends State<DesignShowcaseScreen> {
       ),
       child: Row(
         children: [
-          Text('Lingua',
+          LinguaWordmark(
               style: GoogleFonts.oswald(
-                  color: t.textPrimary,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold)),
-          Text('CE',
-              style: GoogleFonts.oswald(
-                  color: t.accent,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold)),
+                  fontSize: 20, fontWeight: FontWeight.bold)),
           const SizedBox(width: 10),
           Text('· Design system',
               style: GoogleFonts.jetBrainsMono(

@@ -191,10 +191,8 @@ class _AuthScreenState extends State<AuthScreen> {
                     ),
                   ),
                   const SizedBox(height: 18),
-                  Text(
-                    'LinguaCE',
+                  LinguaWordmark(
                     style: GoogleFonts.jetBrainsMono(
-                      color: t.accent,
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 2,
