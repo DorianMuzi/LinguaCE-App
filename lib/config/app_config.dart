@@ -8,15 +8,10 @@
 class AppConfig {
   AppConfig._();
 
-  /// Clé API Anthropic (Claude). Requise pour le chat IA.
-  static const anthropicApiKey =
-      String.fromEnvironment('ANTHROPIC_API_KEY');
-
-  /// Modèle Claude utilisé.
-  static const anthropicModel = String.fromEnvironment(
-    'ANTHROPIC_MODEL',
-    defaultValue: 'claude-haiku-4-5-20251001',
-  );
+  // Aucune clé ni aucun modèle Anthropic ici, volontairement : tout ce qui
+  // touche à Claude (clé, modèle, instructions de Naxçi) vit côté serveur,
+  // dans l'Edge Function `chat`. Ce qui est dans l'app peut être lu par
+  // quiconque l'installe.
 
   /// URL du projet Supabase.
   static const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
@@ -26,7 +21,6 @@ class AppConfig {
   static const supabaseAnonKey =
       String.fromEnvironment('SUPABASE_ANON_KEY');
 
-  static bool get hasAnthropicKey => anthropicApiKey.isNotEmpty;
   static bool get hasSupabase =>
       supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;
 }

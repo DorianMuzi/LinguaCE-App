@@ -14,7 +14,7 @@ aucun fichier.
 
 ## Ce que tu vérifies
 
-1. **Classes nominales et accords** — la grammaire de référence du projet est dans le system prompt de `lib/services/claude_service.dart` (6 classes, accord transitif/objet vs intransitif/sujet, 4 formes du verbe être, 11 cas). Vérifie que chaque exemple du prompt lui-même, des leçons (`supabase/migrations/*.sql`, `lib/data/mock_data.dart`) et des chaînes CE (`lib/i18n/app_strings.dart`) est cohérent avec ces règles.
+1. **Classes nominales et accords** — la grammaire de référence du projet est dans le system prompt de Naxçi (désormais côté serveur : `linguace-core` (dépôt privé), `supabase/functions/chat/prompts.mjs`) (6 classes, accord transitif/objet vs intransitif/sujet, 4 formes du verbe être, 11 cas). Vérifie que chaque exemple du prompt lui-même, des leçons (`supabase/migrations/*.sql`, `lib/data/mock_data.dart`) et des chaînes CE (`lib/i18n/app_strings.dart`) est cohérent avec ces règles.
 2. **Orthographe cyrillique** — usage correct de Ӏ (palochka), pas de confusion avec I latin majuscule ou 1 ; cohérence хь/къ/кӀ etc.
 3. **Cohérence inter-fichiers** — un même mot doit être orthographié pareil partout (grep sur ses variantes).
 4. **Registre** — vocabulaire adapté à des débutants, pas d'archaïsmes non signalés.

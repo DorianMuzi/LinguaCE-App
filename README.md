@@ -43,7 +43,7 @@ Chechen grammar, culture, and oral tradition.
 | Layer | Technology |
 |---|---|
 | Mobile framework | Flutter 3 / Dart |
-| AI assistant | Anthropic Claude API (claude-sonnet-4-5) |
+| AI assistant | Anthropic Claude API (via a server-side proxy) |
 | Backend & Auth | Supabase |
 | Transliteration | Chechen Latin Script (proprietary) |
 | Target platforms | Android · iOS · macOS · Windows · Linux |
@@ -114,7 +114,7 @@ flutter pub get
 
 # Set up environment variables (keys are never committed)
 cp env.example.json env.json
-# then edit env.json — add your ANTHROPIC_API_KEY and Supabase URL + anon key
+# then edit env.json — add your Supabase URL + anon key (no AI key here: it lives on the server)
 
 # Apply the database schema (Supabase CLI)
 supabase link --project-ref <your-project-ref>
@@ -127,9 +127,9 @@ flutter run --dart-define-from-file=env.json
 flutter run -d chrome --dart-define-from-file=env.json
 ```
 
-> The AI chat is proxied through a Supabase Edge Function (`supabase/functions/chat`).
-> Deploy it with `supabase functions deploy chat`, then
-> `supabase secrets set ANTHROPIC_API_KEY=...`. See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+> The AI chat (Naxçi) runs through a Supabase Edge Function. Its code, model choice and
+> instructions live in a private repository, not here; the app only sends the conversation,
+> the reply language and the learner level.
 
 > ⚠️ Note: Android emulator networking requires a fix for Supabase auth — see issue #1.
 

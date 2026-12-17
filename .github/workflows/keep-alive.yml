@@ -1,0 +1,50 @@
+name: Keep Supabase awake
+
+# L'offre gratuite de Supabase met un projet en pause après une semaine sans
+# activité (l'App, la connexion, Naxçi et le dictionnaire s'arrêtent alors).
+# Ce petit appel, tous les 3 jours, interroge la base pour éviter la pause.
+#
+# Il lit seulement la table publique `lessons` avec la clé anon, la même que
+# celle de l'app. Si le projet est injoignable ou répond par une erreur serveur,
+# le job échoue et GitHub envoie un e-mail : on l'apprend avant les utilisateurs.
+#
+# Secrets à définir dans Settings > Secrets and variables > Actions :
+#   SUPABASE_URL        https://<projet>.supabase.co
+#   SUPABASE_ANON_KEY   la clé anon (publique) du projet
+#
+# GitHub désactive les workflows planifiés d'un dépôt public après 60 jours sans
+# aucune activité sur le dépôt : un commit, ou un lancement manuel, les remet en
+# route.
+
+on:
+  schedule:
+    - cron: "23 5 */3 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    name: Ping
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Interroger Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Secrets SUPABASE_URL / SUPABASE_ANON_KEY manquants."
+            exit 1
+          fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            "$SUPABASE_URL/rest/v1/lessons?select=id&limit=1") || code=000
+          echo "Réponse HTTP : $code"
+          # 000 = injoignable (projet en pause, DNS disparu) ; 5xx = base en difficulté.
+          if [ "$code" = "000" ] || [ "$code" -ge 500 ]; then
+            echo "::error::Supabase ne répond pas correctement (HTTP $code). Projet en pause ?"
+            exit 1
+          fi

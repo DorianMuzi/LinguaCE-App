@@ -5,13 +5,8 @@ import 'package:lingua_ce/design/lingua_tokens.dart';
 /// Tests unitaires déterministes (sans plateforme ni secrets) — sûrs pour la CI.
 void main() {
   group('AppConfig', () {
-    test('un modèle Claude par défaut est défini', () {
-      expect(AppConfig.anthropicModel, isNotEmpty);
-    });
-
     test('sans secrets injectés, les clés sont absentes', () {
       // En CI, aucune variable --dart-define n'est passée.
-      expect(AppConfig.hasAnthropicKey, isFalse);
       expect(AppConfig.hasSupabase, isFalse);
     });
   });

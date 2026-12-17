@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lingua_ce/design/lingua_theme.dart';
 import 'package:lingua_ce/i18n/app_strings.dart';
+import 'package:lingua_ce/models/models.dart';
 import 'package:lingua_ce/screens/onboarding_screen.dart';
 import 'package:lingua_ce/services/claude_service.dart';
 import 'package:lingua_ce/services/onboarding_service.dart';
@@ -34,38 +37,73 @@ void main() {
     });
   });
 
-  group('Naxçi — consigne de niveau', () {
-    test('le niveau va dans le bloc variable, pas dans le bloc en cache', () {
-      final blocks =
-          ClaudeService.buildSystemBlocks('FR', level: LearnerLevel.advanced);
-      expect(blocks, hasLength(2));
-      // Le premier bloc (grammaire, en cache) ne dépend pas du niveau.
-      final beginner =
-          ClaudeService.buildSystemBlocks('FR', level: LearnerLevel.beginner);
-      expect(blocks.first['text'], beginner.first['text']);
-      expect(blocks.first['cache_control'], isNotNull);
-      // Le second porte la langue ET le niveau.
-      expect(blocks.last['text'], contains('français'));
-      expect(blocks.last['text'], contains('avancé'));
-      expect(blocks.last.containsKey('cache_control'), isFalse);
+  group('Naxçi — requête envoyée au serveur', () {
+    ChatMessage msg(String text, {required bool user}) =>
+        ChatMessage(text: text, isUser: user, timestamp: DateTime(2026));
+
+    test('seuls langue, niveau et messages partent : ni modèle ni instructions',
+        () {
+      final body = ClaudeService.buildRequestBody(
+        messages: [msg('Salam', user: true)],
+        language: 'CE',
+        level: LearnerLevel.advanced,
+      );
+      expect(body.keys.toSet(), {'language', 'level', 'messages'});
+      expect(body['language'], 'CE');
+      expect(body['level'], 'advanced');
+      expect(body['messages'], [
+        {'role': 'user', 'content': 'Salam'},
+      ]);
     });
 
-    test('CE : tchétchène seul, prime sur les règles du bloc en cache', () {
-      final text = ClaudeService.buildSystemBlocks('CE').last['text'] as String;
-      expect(text, contains('TCHÉTCHÈNE UNIQUEMENT'));
-      expect(text, contains('PRIME'));
-      expect(text, contains('Muziŋ Dar'));
-      expect(text, isNot(contains('1992')));
-      // La langue vient après le niveau : c'est la dernière consigne lue.
-      expect(text.indexOf('TCHÉTCHÈNE'),
-          greaterThan(text.indexOf(ClaudeService.levelInstruction(
-              LearnerLevel.beginner))));
+    test('chaque niveau part sous la clé que le serveur attend', () {
+      final keys = LearnerLevel.values
+          .map((l) => ClaudeService.buildRequestBody(
+                messages: [msg('x', user: true)],
+                language: 'FR',
+                level: l,
+              )['level'])
+          .toList();
+      expect(keys, ['beginner', 'intermediate', 'advanced']);
     });
 
-    test('chaque niveau a une consigne distincte', () {
-      final texts =
-          LearnerLevel.values.map(ClaudeService.levelInstruction).toSet();
-      expect(texts, hasLength(LearnerLevel.values.length));
+    test('fenêtre de 16 messages, et le premier est toujours celui du user', () {
+      final history = [
+        for (var i = 0; i < 40; i++)
+          msg('m$i', user: i.isEven),
+      ];
+      final sent = ClaudeService.buildRequestBody(
+        messages: history,
+        language: 'FR',
+      )['messages'] as List;
+      expect(sent.length, lessThanOrEqualTo(16));
+      expect((sent.first as Map)['role'], 'user');
+      expect((sent.last as Map)['content'], 'm39');
+    });
+
+    test('un message d\'accueil seul ne part pas', () {
+      expect(
+        () => ClaudeService.buildRequestBody(
+          messages: [msg('Marşalla!', user: false)],
+          language: 'FR',
+        ),
+        throwsException,
+      );
+    });
+
+    test('le code public ne contient plus la table de translittération', () {
+      // Les instructions de Naxçi, qui la contenaient, vivent côté serveur
+      // (dépôt privé). Ce garde-fou empêche leur retour dans l'app.
+      final leaks = Directory('lib')
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.dart'))
+          .where((f) {
+        final src = f.readAsStringSync();
+        return src.contains('COMBINAISONS PRIORITAIRES') ||
+            src.contains('TRANSLITTÉRATION OFFICIELLE');
+      }).map((f) => f.path).toList();
+      expect(leaks, isEmpty);
     });
   });
 
