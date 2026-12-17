@@ -15,6 +15,7 @@ import '../screens/profile_screen.dart';
 import '../screens/studio_screen.dart';
 import '../services/lexeme_audio.dart';
 import 'language_picker.dart';
+import 'script_picker.dart';
 
 class AppDrawer extends StatefulWidget {
   const AppDrawer({super.key});
@@ -170,6 +171,11 @@ class _AppDrawerState extends State<AppDrawer> {
     showLanguagePicker(navigator.context);
   }
 
+  void _showScriptPicker() {
+    final navigator = _closeDrawer();
+    showScriptPicker(navigator.context);
+  }
+
   void _toggleTheme(bool dark) =>
       themeController.setMode(dark ? ThemeMode.dark : ThemeMode.light);
 
@@ -269,6 +275,11 @@ class _AppDrawerState extends State<AppDrawer> {
                     icon: Icons.language_outlined,
                     label: tr('set.interface_lang'),
                     onTap: _showLanguagePicker,
+                  ),
+                  _DrawerItem(
+                    icon: Icons.translate_rounded,
+                    label: tr('set.script'),
+                    onTap: _showScriptPicker,
                   ),
                   _DrawerItem(
                     icon: t.isDark

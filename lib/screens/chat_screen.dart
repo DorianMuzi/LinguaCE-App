@@ -7,6 +7,7 @@ import '../design/lingua_tokens.dart';
 import '../design/lingua_scale.dart';
 import '../i18n/app_strings.dart';
 import '../i18n/locale_controller.dart';
+import '../i18n/script_controller.dart';
 import '../models/models.dart';
 import '../services/claude_service.dart';
 import '../services/chat_service.dart';
@@ -35,7 +36,8 @@ class _ChatScreenState extends State<ChatScreen> {
   bool _loadingHistory = true;
 
   /// Langue des réponses de l'IA = langue d'interface (FR / EN / RU / CE).
-  /// En CE, l'IA répond en tchétchène (translittération latine 1992).
+  /// En CE, l'IA répond en tchétchène. L'écriture (latin ou cyrillique) est
+  /// celle du réglage « Écriture du tchétchène » : le serveur la fournit.
   String get _aiLang => localeController.value;
 
   @override
@@ -113,6 +115,7 @@ class _ChatScreenState extends State<ChatScreen> {
         messages: List.unmodifiable(_messages),
         language: _aiLang,
         level: OnboardingService.level,
+        script: scriptController.value,
         onDelta: (partial) {
           if (!mounted) return;
           setState(() {

@@ -473,6 +473,33 @@ const Map<String, Map<String, String>> _strings = {
     'RU': 'Язык интерфейса',
     'CE': 'Interfaceaŋ mott'
   },
+  // Écriture du tchétchène (latin / cyrillique). Pas encore de version CE :
+  // elle doit être fournie et validée par l'auteur (repli sur le FR d'ici là).
+  'set.script': {
+    'FR': 'Écriture du tchétchène',
+    'EN': 'Chechen script',
+    'RU': 'Чеченская письменность',
+  },
+  'script.desc': {
+    'FR': 'L\'écriture dans laquelle Naxçi t\'écrit le tchétchène.',
+    'EN': 'The script Naxçi uses to write Chechen to you.',
+    'RU': 'Письменность, которой Naxçi пишет тебе по-чеченски.',
+  },
+  'script.latin': {
+    'FR': 'Latin',
+    'EN': 'Latin',
+    'RU': 'Латиница',
+  },
+  'script.cyrillic': {
+    'FR': 'Cyrillique',
+    'EN': 'Cyrillic',
+    'RU': 'Кириллица',
+  },
+  'script.selected': {
+    'FR': '{script} sélectionné',
+    'EN': '{script} selected',
+    'RU': 'Выбрана {script}',
+  },
   'set.privacy': {
     'FR': 'Confidentialité',
     'EN': 'Privacy',

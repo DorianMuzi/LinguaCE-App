@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../config/app_config.dart';
 import '../i18n/app_strings.dart';
+import '../i18n/script_controller.dart';
 import '../models/models.dart';
 import 'onboarding_service.dart';
 
@@ -19,11 +20,15 @@ class ClaudeService {
   /// Le client ne choisit NI le modèle, NI les instructions de Naxçi, NI la
   /// longueur de la réponse : tout cela est fixé côté serveur (dépôt privé
   /// `linguace-core`). Il n'envoie que la conversation, la langue de réponse
-  /// (FR, EN, RU, CE) et le niveau de l'apprenant.
+  /// (FR, EN, RU, CE), le niveau de l'apprenant et, si connue, l'écriture
+  /// du tchétchène choisie (`latin` ou `cyrillic`) : le serveur convertit
+  /// alors lui-même le tchétchène des réponses dans cette écriture. Sans
+  /// [script], le serveur garde son ancien comportement.
   static Map<String, dynamic> buildRequestBody({
     required List<ChatMessage> messages,
     required String language,
     LearnerLevel level = LearnerLevel.beginner,
+    ChechenScript? script,
   }) {
     // Fenêtre glissante : seuls les derniers messages partent.
     final list = messages.length > _historyWindow
@@ -49,6 +54,7 @@ class ClaudeService {
     return {
       'language': language,
       'level': level.key,
+      if (script != null) 'script': script.key,
       'messages': apiMessages,
     };
   }
@@ -63,12 +69,14 @@ class ClaudeService {
     required List<ChatMessage> messages,
     required String language,
     LearnerLevel level = LearnerLevel.beginner,
+    ChechenScript? script,
     void Function(String accumulated)? onDelta,
   }) async {
     final body = buildRequestBody(
       messages: messages,
       language: language,
       level: level,
+      script: script,
     );
 
     if (onDelta != null) {

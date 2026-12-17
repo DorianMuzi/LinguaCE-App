@@ -5,6 +5,7 @@ import 'config/app_config.dart';
 import 'design/lingua_theme.dart';
 import 'design/theme_controller.dart';
 import 'i18n/locale_controller.dart';
+import 'i18n/script_controller.dart';
 import 'screens/reset_password_screen.dart';
 import 'screens/splash_screen.dart';
 import 'services/onboarding_service.dart';
@@ -23,6 +24,7 @@ Future<void> main() async {
   }
   await themeController.load();
   await localeController.load();
+  await scriptController.load();
   await OnboardingService.load();
   if (AppConfig.hasSupabase) {
     // Lien « mot de passe oublié » : supabase_flutter traite le lien

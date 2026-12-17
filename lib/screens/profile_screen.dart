@@ -7,11 +7,13 @@ import '../design/lingua_components.dart';
 import '../design/responsive.dart';
 import '../i18n/app_strings.dart';
 import '../i18n/locale_controller.dart';
+import '../i18n/script_controller.dart';
 import '../services/auth_service.dart';
 import '../services/notification_service.dart';
 import '../services/onboarding_service.dart';
 import '../services/profile_service.dart';
 import '../widgets/language_picker.dart';
+import '../widgets/script_picker.dart';
 import '../widgets/xp_bar.dart';
 import 'auth_screen.dart';
 
@@ -352,6 +354,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ]),
         () async {
           await showLanguagePicker(context);
+          if (mounted) setState(() {});
+        },
+      ),
+      (
+        Icons.translate_rounded,
+        tr('set.script'),
+        Row(mainAxisSize: MainAxisSize.min, children: [
+          Text(tr('script.${scriptController.value.key}'),
+              style: GoogleFonts.manrope(color: t.textSecondary, fontSize: 14)),
+          chevron(),
+        ]),
+        () async {
+          await showScriptPicker(context);
           if (mounted) setState(() {});
         },
       ),
