@@ -353,6 +353,19 @@ const Map<String, Map<String, String>> _strings = {
   },
   'report.cat_other':
       {'FR': 'Autre', 'EN': 'Other', 'RU': 'Другое', 'CE': 'Qiŋ'},
+  // Réponses de Naxçi. CE des deux motifs à fournir par l'auteur (repli FR).
+  'report.cat_inappropriate': {
+    'FR': 'Contenu inapproprié',
+    'EN': 'Inappropriate content',
+    'RU': 'Неприемлемый контент',
+  },
+  'report.cat_wrong': {'FR': 'Erreur', 'EN': 'Mistake', 'RU': 'Ошибка'},
+  'report.chat_thanks': {
+    'FR': 'Merci ! Ton signalement a été envoyé.',
+    'EN': 'Thanks! Your report was sent.',
+    'RU': 'Спасибо! Твоё сообщение отправлено.',
+    'CE': 'Barkalla, xaam qäçna.'
+  },
   'report.comment_hint': {
     'FR': 'Ce qui ne va pas (facultatif)',
     'EN': "What's wrong (optional)",

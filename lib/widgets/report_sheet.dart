@@ -19,6 +19,64 @@ Future<void> showReportSheet(
   required int position,
   required Exercise exercise,
   Future<bool> Function(ReportCategory category, String comment)? submit,
+}) {
+  final send = submit ??
+      (ReportCategory category, String comment) => ReportService.submit(
+            lessonId: lessonId,
+            position: position,
+            exercise: exercise,
+            category: category,
+            comment: comment,
+          );
+  return _open(
+    context,
+    thanksKey: 'report.thanks',
+    sheet: ReportSheet<ReportCategory>(
+      categories: const [
+        (ReportCategory.translit, 'report.cat_translit'),
+        (ReportCategory.translation, 'report.cat_translation'),
+        (ReportCategory.other, 'report.cat_other'),
+      ],
+      preview: _ExercisePreview(exercise),
+      submit: send,
+    ),
+  );
+}
+
+/// Même feuille pour une réponse de Naxçi : on montre ce qui sera envoyé (la
+/// question et la réponse) avant l'envoi.
+Future<void> showChatReportSheet(
+  BuildContext context, {
+  required String question,
+  required String reply,
+  Future<bool> Function(ChatReportCategory category, String comment)? submit,
+}) {
+  final send = submit ??
+      (ChatReportCategory category, String comment) => ReportService.submitChat(
+            question: question,
+            reply: reply,
+            category: category,
+            comment: comment,
+          );
+  return _open(
+    context,
+    thanksKey: 'report.chat_thanks',
+    sheet: ReportSheet<ChatReportCategory>(
+      categories: const [
+        (ChatReportCategory.inappropriate, 'report.cat_inappropriate'),
+        (ChatReportCategory.wrong, 'report.cat_wrong'),
+        (ChatReportCategory.other, 'report.cat_other'),
+      ],
+      preview: _ChatPreview(question: question, reply: reply),
+      submit: send,
+    ),
+  );
+}
+
+Future<void> _open(
+  BuildContext context, {
+  required Widget sheet,
+  required String thanksKey,
 }) async {
   final messenger = ScaffoldMessenger.of(context);
   final sent = await showModalBottomSheet<bool>(
@@ -26,35 +84,34 @@ Future<void> showReportSheet(
     isScrollControlled: true,
     showDragHandle: true,
     backgroundColor: context.tokens.surfaceRaised,
-    builder: (_) => ReportSheet(
-      exercise: exercise,
-      submit: submit ??
-          (category, comment) => ReportService.submit(
-                lessonId: lessonId,
-                position: position,
-                exercise: exercise,
-                category: category,
-                comment: comment,
-              ),
-    ),
+    builder: (_) => sheet,
   );
   if (sent == true) {
-    messenger.showSnackBar(SnackBar(content: Text(tr('report.thanks'))));
+    messenger.showSnackBar(SnackBar(content: Text(tr(thanksKey))));
   }
 }
 
-class ReportSheet extends StatefulWidget {
-  final Exercise exercise;
-  final Future<bool> Function(ReportCategory category, String comment) submit;
+class ReportSheet<C> extends StatefulWidget {
+  /// Motifs proposés (valeur, clé i18n). Le premier est présélectionné.
+  final List<(C, String)> categories;
 
-  const ReportSheet({super.key, required this.exercise, required this.submit});
+  /// Rappel de ce qui est signalé.
+  final Widget preview;
+  final Future<bool> Function(C category, String comment) submit;
+
+  const ReportSheet({
+    super.key,
+    required this.categories,
+    required this.preview,
+    required this.submit,
+  });
 
   @override
-  State<ReportSheet> createState() => _ReportSheetState();
+  State<ReportSheet<C>> createState() => _ReportSheetState<C>();
 }
 
-class _ReportSheetState extends State<ReportSheet> {
-  ReportCategory _category = ReportCategory.translit;
+class _ReportSheetState<C> extends State<ReportSheet<C>> {
+  late C _category = widget.categories.first.$1;
   final _comment = TextEditingController();
   bool _sending = false;
   bool _failed = false;
@@ -85,12 +142,6 @@ class _ReportSheetState extends State<ReportSheet> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final ex = widget.exercise;
-    const categories = [
-      (ReportCategory.translit, 'report.cat_translit'),
-      (ReportCategory.translation, 'report.cat_translation'),
-      (ReportCategory.other, 'report.cat_other'),
-    ];
 
     return Padding(
       // Remonte au-dessus du clavier quand le champ de commentaire a le focus.
@@ -113,34 +164,13 @@ class _ReportSheetState extends State<ReportSheet> {
                         fontWeight: FontWeight.w700)),
               ),
               const SizedBox(height: 12),
-              // Rappel de ce qui est signalé : latin d'abord, cyrillique et
-              // français en appui.
-              CopilotCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(ex.translit,
-                        style: GoogleFonts.manrope(
-                            color: t.textPrimary,
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 2),
-                    Text(ex.cyrillic,
-                        style:
-                            GoogleFonts.manrope(color: t.goldInk, fontSize: 14)),
-                    const SizedBox(height: 2),
-                    Text(ex.meaningFor(localeController.value),
-                        style: GoogleFonts.manrope(
-                            color: t.textSecondary, fontSize: 14)),
-                  ],
-                ),
-              ),
+              CopilotCard(child: widget.preview),
               const SizedBox(height: 16),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  for (final (category, key) in categories)
+                  for (final (category, key) in widget.categories)
                     ChoiceChip(
                       label: Text(tr(key)),
                       selected: _category == category,
@@ -175,6 +205,63 @@ class _ReportSheetState extends State<ReportSheet> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Exercice signalé : latin d'abord, cyrillique et français en appui.
+class _ExercisePreview extends StatelessWidget {
+  final Exercise exercise;
+
+  const _ExercisePreview(this.exercise);
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(exercise.translit,
+            style: GoogleFonts.manrope(
+                color: t.textPrimary,
+                fontSize: 17,
+                fontWeight: FontWeight.w700)),
+        const SizedBox(height: 2),
+        Text(exercise.cyrillic,
+            style: GoogleFonts.manrope(color: t.goldInk, fontSize: 14)),
+        const SizedBox(height: 2),
+        Text(exercise.meaningFor(localeController.value),
+            style:
+                GoogleFonts.manrope(color: t.textSecondary, fontSize: 14)),
+      ],
+    );
+  }
+}
+
+/// Question et réponse signalées, raccourcies à l'écran.
+class _ChatPreview extends StatelessWidget {
+  final String question;
+  final String reply;
+
+  const _ChatPreview({required this.question, required this.reply});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(question,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style:
+                GoogleFonts.manrope(color: t.textSecondary, fontSize: 13)),
+        const SizedBox(height: 6),
+        Text(reply,
+            maxLines: 5,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.manrope(color: t.textPrimary, fontSize: 14)),
+      ],
     );
   }
 }

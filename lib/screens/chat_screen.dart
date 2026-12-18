@@ -13,12 +13,25 @@ import '../services/claude_service.dart';
 import '../services/chat_service.dart';
 import '../services/onboarding_service.dart';
 import '../widgets/letter_bar.dart';
+import '../widgets/report_sheet.dart';
 
 /// Brouillon à déposer dans le champ de saisie du chat depuis un autre écran
 /// (p. ex. « Pratiquer le mot du jour » sur l'accueil). Jamais envoyé
 /// automatiquement : l'utilisateur relit, modifie, et garde la main sur son
 /// quota quotidien.
 final chatDraft = ValueNotifier<String?>(null);
+
+/// Question à laquelle répond la réponse de Naxçi en position [index], ou
+/// `null` si cette bulle ne se signale pas : message de l'utilisateur, accueil
+/// (aucune question avant) ou message d'erreur local.
+String? reportableQuestion(List<ChatMessage> messages, int index) {
+  final msg = messages[index];
+  if (msg.isUser || msg.text.startsWith('⚠️')) return null;
+  for (var i = index - 1; i >= 0; i--) {
+    if (messages[i].isUser) return messages[i].text;
+  }
+  return null;
+}
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
@@ -34,6 +47,10 @@ class _ChatScreenState extends State<ChatScreen> {
   List<ChatMessage> _messages = [];
   bool _isTyping = false;
   bool _loadingHistory = true;
+
+  /// Réponse en cours de réception : on ne propose pas de la signaler avant la
+  /// fin (le texte envoyé serait tronqué).
+  bool _streaming = false;
 
   /// Langue des réponses de l'IA = langue d'interface (FR / EN / RU / CE).
   /// En CE, l'IA répond en tchétchène. L'écriture (latin ou cyrillique) est
@@ -107,7 +124,10 @@ class _ChatScreenState extends State<ChatScreen> {
   /// Demande une réponse de Naxçi pour l'historique courant, en streaming :
   /// la bulle apparaît au premier fragment puis grandit au fil des tokens.
   Future<void> _requestReply() async {
-    setState(() => _isTyping = true);
+    setState(() {
+      _isTyping = true;
+      _streaming = true;
+    });
     _scrollToBottom();
     int? aiIndex;
     try {
@@ -146,6 +166,7 @@ class _ChatScreenState extends State<ChatScreen> {
           _messages[aiIndex!] = aiMsg;
         }
         _isTyping = false;
+        _streaming = false;
       });
       ChatService.saveMessage(aiMsg);
     } catch (e) {
@@ -159,10 +180,14 @@ class _ChatScreenState extends State<ChatScreen> {
           timestamp: DateTime.now(),
         ));
         _isTyping = false;
+        _streaming = false;
       });
     }
     _scrollToBottom();
   }
+
+  void _report(ChatMessage msg, String question) =>
+      showChatReportSheet(context, question: question, reply: msg.text);
 
   /// Suit le bas de la liste pendant le streaming (saut direct, léger).
   void _autoScroll() {
@@ -236,7 +261,11 @@ class _ChatScreenState extends State<ChatScreen> {
                     if (_isTyping && i == _messages.length) {
                       return _buildTypingIndicator(t);
                     }
-                    return _buildMessage(t, _messages[i]);
+                    final inProgress = _streaming && i == _messages.length - 1;
+                    return _buildMessage(t, _messages[i],
+                        question: inProgress
+                            ? null
+                            : reportableQuestion(_messages, i));
                   },
                 ),
         ),
@@ -409,7 +438,7 @@ class _ChatScreenState extends State<ChatScreen> {
     await _requestReply();
   }
 
-  Widget _buildMessage(LinguaTokens t, ChatMessage msg) {
+  Widget _buildMessage(LinguaTokens t, ChatMessage msg, {String? question}) {
     final isUser = msg.isUser;
     return Padding(
       key: ValueKey(msg.timestamp.millisecondsSinceEpoch),
@@ -488,6 +517,18 @@ class _ChatScreenState extends State<ChatScreen> {
               if (isUser) const SizedBox(width: 8),
             ],
           ),
+          // Signalement visible sous chaque réponse de Naxçi : un geste caché
+          // (appui long) ne suffit pas pour un public de tout âge.
+          if (question != null)
+            Padding(
+              padding: const EdgeInsets.only(left: 40),
+              child: IconButton(
+                onPressed: () => _report(msg, question),
+                icon: Icon(Icons.flag_outlined,
+                    size: 18, color: t.textTertiary),
+                tooltip: tr('report.title'),
+              ),
+            ),
           // Message d'erreur réseau → bouton Réessayer plutôt que retaper.
           if (!isUser && msg.text.startsWith('⚠️'))
             Padding(
