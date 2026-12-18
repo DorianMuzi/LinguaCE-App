@@ -357,7 +357,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           if (mounted) setState(() {});
         },
       ),
-      (
+      if (scriptChoiceAvailable) (
         Icons.translate_rounded,
         tr('set.script'),
         Row(mainAxisSize: MainAxisSize.min, children: [

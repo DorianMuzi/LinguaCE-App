@@ -115,7 +115,7 @@ class _ChatScreenState extends State<ChatScreen> {
         messages: List.unmodifiable(_messages),
         language: _aiLang,
         level: OnboardingService.level,
-        script: scriptController.value,
+        script: effectiveScript,
         onDelta: (partial) {
           if (!mounted) return;
           setState(() {

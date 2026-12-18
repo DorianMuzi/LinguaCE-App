@@ -7,6 +7,7 @@ import '../main.dart' show themeController;
 import '../design/lingua_tokens.dart';
 import '../design/lingua_scale.dart';
 import '../i18n/app_strings.dart';
+import '../i18n/script_controller.dart';
 import '../services/profile_service.dart';
 import '../services/auth_service.dart';
 import '../screens/auth_screen.dart';
@@ -276,11 +277,12 @@ class _AppDrawerState extends State<AppDrawer> {
                     label: tr('set.interface_lang'),
                     onTap: _showLanguagePicker,
                   ),
-                  _DrawerItem(
-                    icon: Icons.translate_rounded,
-                    label: tr('set.script'),
-                    onTap: _showScriptPicker,
-                  ),
+                  if (scriptChoiceAvailable)
+                    _DrawerItem(
+                      icon: Icons.translate_rounded,
+                      label: tr('set.script'),
+                      onTap: _showScriptPicker,
+                    ),
                   _DrawerItem(
                     icon: t.isDark
                         ? Icons.dark_mode_outlined

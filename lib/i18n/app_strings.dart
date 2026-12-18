@@ -473,12 +473,13 @@ const Map<String, Map<String, String>> _strings = {
     'RU': 'Язык интерфейса',
     'CE': 'Interfaceaŋ mott'
   },
-  // Écriture du tchétchène (latin / cyrillique). Pas encore de version CE :
-  // elle doit être fournie et validée par l'auteur (repli sur le FR d'ici là).
+  // Écriture du tchétchène (latin / cyrillique). CE transmis par l'auteur le
+  // 2026-12-18 (latin par CLS). « script.desc » reste à fournir (repli sur le FR).
   'set.script': {
     'FR': 'Écriture du tchétchène',
     'EN': 'Chechen script',
     'RU': 'Чеченская письменность',
+    'CE': 'Noxçiyŋ yozanaŋ kep',
   },
   'script.desc': {
     'FR': 'L\'écriture dans laquelle Naxçi t\'écrit le tchétchène.',
@@ -489,16 +490,19 @@ const Map<String, Map<String, String>> _strings = {
     'FR': 'Latin',
     'EN': 'Latin',
     'RU': 'Латиница',
+    'CE': 'Latiniyŋ',
   },
   'script.cyrillic': {
     'FR': 'Cyrillique',
     'EN': 'Cyrillic',
     'RU': 'Кириллица',
+    'CE': 'Kirillicaŋ',
   },
   'script.selected': {
     'FR': '{script} sélectionné',
     'EN': '{script} selected',
     'RU': 'Выбрана {script}',
+    'CE': '{script} xarƶiyna',
   },
   'set.privacy': {
     'FR': 'Confidentialité',
@@ -853,7 +857,7 @@ const Map<String, Map<String, String>> _strings = {
     'FR': 'Le champ cyrillique doit être écrit en lettres cyrilliques.',
     'EN': 'The Cyrillic field must use Cyrillic letters.',
     'RU': 'Поле «кириллицей» должно быть написано кириллицей.',
-    'CE': 'Kirillican mettig kirillican elpaşca yazde.'
+    'CE': 'Kirillicaŋ mettig kirillicaŋ elpaşca yazde.'
   },
   'submit.err_latin': {
     'FR': 'Le champ latin doit être écrit en lettres latines.',

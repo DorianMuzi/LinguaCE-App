@@ -154,7 +154,37 @@ void main() {
     });
   });
 
-  testWidgets('le tiroir propose le réglage et ouvre le sélecteur', (tester) async {
+  group('Réglage réservé à l\'interface tchétchène', () {
+    test('hors CE, le latin est demandé même si le cyrillique est enregistré', () {
+      scriptController.value = ChechenScript.cyrillic;
+      for (final lang in ['FR', 'EN', 'RU']) {
+        localeController.value = lang;
+        expect(scriptChoiceAvailable, isFalse, reason: lang);
+        expect(effectiveScript, ChechenScript.latin, reason: lang);
+      }
+      localeController.value = 'CE';
+      expect(scriptChoiceAvailable, isTrue);
+      expect(effectiveScript, ChechenScript.cyrillic);
+    });
+
+    testWidgets('le tiroir ne montre pas le réglage hors CE', (tester) async {
+      final scaffoldKey = GlobalKey<ScaffoldState>();
+      await tester.binding.setSurfaceSize(const Size(400, 860));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(MaterialApp(
+        theme: LinguaTheme.light(),
+        home: Scaffold(key: scaffoldKey, drawer: const AppDrawer()),
+      ));
+      scaffoldKey.currentState!.openDrawer();
+      await tester.pumpAndSettle();
+      expect(find.text(tr('set.interface_lang')), findsOneWidget);
+      expect(find.text(tr('set.script')), findsNothing);
+    });
+  });
+
+  testWidgets('en tchétchène, le tiroir propose le réglage et ouvre le sélecteur',
+      (tester) async {
+    localeController.value = 'CE';
     final scaffoldKey = GlobalKey<ScaffoldState>();
     await tester.binding.setSurfaceSize(const Size(400, 860));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -167,8 +197,9 @@ void main() {
 
     await tester.tap(find.text(tr('set.script')));
     await tester.pumpAndSettle();
-    expect(find.text('Cyrillique — Салам'), findsOneWidget);
-    await tester.tap(find.text('Cyrillique — Салам'));
+    // Libellé tchétchène transmis par l'auteur.
+    expect(find.text('Kirillicaŋ — Салам'), findsOneWidget);
+    await tester.tap(find.text('Kirillicaŋ — Салам'));
     await tester.pumpAndSettle();
     expect(scriptController.value, ChechenScript.cyrillic);
     expect(tester.takeException(), isNull);

@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'locale_controller.dart';
+
 /// Écriture dans laquelle l'app affiche le tchétchène : latin (système de
 /// 1992) ou cyrillique.
 enum ChechenScript {
@@ -53,3 +55,12 @@ class ScriptController extends ValueNotifier<ChechenScript> {
 
 /// Instance globale partagée par toute l'app.
 final scriptController = ScriptController();
+
+/// Le choix d'écriture n'est proposé que lorsque l'interface est en tchétchène.
+bool get scriptChoiceAvailable => localeController.value == 'CE';
+
+/// Écriture réellement demandée au serveur : le choix enregistré avec
+/// l'interface en tchétchène, le latin avec les autres langues (où le réglage
+/// est masqué, on ne doit pas rester bloqué sur un ancien choix).
+ChechenScript get effectiveScript =>
+    scriptChoiceAvailable ? scriptController.value : ChechenScript.latin;
