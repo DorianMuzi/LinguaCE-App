@@ -8,6 +8,7 @@ import '../design/lingua_tokens.dart';
 import '../i18n/app_strings.dart';
 import '../services/notification_service.dart';
 import '../services/onboarding_service.dart';
+import 'age_gate.dart';
 import 'main_screen.dart';
 
 enum _Step { pkharmat, naxci, level, reminder }
@@ -28,7 +29,11 @@ class OnboardingScreen extends StatefulWidget {
   /// Écran à ouvrir une fois l'utilisateur connecté : l'onboarding s'il n'a
   /// pas encore été fait sur cet appareil, sinon l'app.
   static Widget entry() =>
-      OnboardingService.done ? const MainScreen() : const OnboardingScreen();
+      OnboardingService.done ? _app() : const OnboardingScreen();
+
+  /// L'application, derrière la question d'âge.
+  static Widget _app() =>
+      AgeGate(builder: (naxci) => MainScreen(naxciAllowed: naxci));
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -66,7 +71,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const MainScreen()),
+      MaterialPageRoute(builder: (_) => OnboardingScreen._app()),
     );
   }
 

@@ -209,12 +209,18 @@ class CopilotButton extends StatelessWidget {
                 Icon(icon, size: 18, color: fg),
                 const SizedBox(width: LinguaSpacing.sm),
               ],
-              Text(
-                label,
-                style: GoogleFonts.manrope(
-                  color: fg,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
+              // Libellé long ou texte agrandi : rétréci plutôt que débordant.
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    style: GoogleFonts.manrope(
+                      color: fg,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
               ),
             ],

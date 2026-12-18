@@ -10,6 +10,7 @@ import '../services/notification_service.dart';
 import '../services/profile_service.dart';
 import '../widgets/floating_nav_bar.dart';
 import '../widgets/app_drawer.dart';
+import 'age_gate.dart';
 import 'home_screen.dart';
 import 'chat_screen.dart';
 import 'dictionary_screen.dart';
@@ -18,7 +19,10 @@ import 'progress_screen.dart';
 import 'profile_screen.dart';
 
 class MainScreen extends StatefulWidget {
-  const MainScreen({super.key});
+  /// Faux sous 15 ans : l'onglet Chat est alors fermé (cf. AgeGate).
+  final bool naxciAllowed;
+
+  const MainScreen({super.key, this.naxciAllowed = true});
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -80,7 +84,9 @@ class _MainScreenState extends State<MainScreen> {
 
   List<Widget> get _screens => [
         HomeScreen(onTabChange: _setTab, refresh: _refreshHome),
-        ChatScreen(key: ValueKey('chat-${localeController.value}')),
+        widget.naxciAllowed
+            ? ChatScreen(key: ValueKey('chat-${localeController.value}'))
+            : const NaxciLocked(),
         LearnScreen(
           key: ValueKey('learn-${localeController.value}'),
           refresh: _refreshLearn,

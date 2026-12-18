@@ -330,6 +330,61 @@ const Map<String, Map<String, String>> _strings = {
     'RU': 'Напоминать в 19:00',
     'CE': 'Daga daiyta'
   },
+  // ── Âge ───────────────────────────────────────────────────────────────
+  // CE à fournir par l'auteur (repli sur le français).
+  'age.title': {
+    'FR': 'Ta date de naissance',
+    'EN': 'Your date of birth',
+    'RU': 'Дата твоего рождения',
+  },
+  'age.why': {
+    'FR': "Pour adapter LinguaCE à ton âge. Seuls le mois et l'année sont enregistrés.",
+    'EN': 'To adapt LinguaCE to your age. Only the month and year are stored.',
+    'RU': 'Чтобы LinguaCE подходила твоему возрасту. Сохраняются только месяц и год.',
+  },
+  'age.month': {'FR': 'Mois', 'EN': 'Month', 'RU': 'Месяц'},
+  'age.year': {'FR': 'Année', 'EN': 'Year', 'RU': 'Год'},
+  'age.confirm': {
+    'FR': 'Né(e) en {m}/{y} ? Cette réponse ne pourra pas être modifiée.',
+    'EN': "Born {m}/{y}? You won't be able to change this answer.",
+    'RU': 'Дата рождения: {m}/{y}? Этот ответ нельзя будет изменить.',
+  },
+  'age.error': {
+    'FR': 'Enregistrement impossible. Vérifie ta connexion et réessaie.',
+    'EN': "Couldn't save. Check your connection and try again.",
+    'RU': 'Не удалось сохранить. Проверь соединение и попробуй снова.',
+  },
+  'age.blocked_title': {
+    'FR': 'À bientôt',
+    'EN': 'See you later',
+    'RU': 'До встречи',
+  },
+  'age.blocked': {
+    'FR': 'LinguaCE est réservée aux personnes de 13 ans et plus.',
+    'EN': 'LinguaCE is for people aged 13 and over.',
+    'RU': 'LinguaCE предназначена для людей от 13 лет.',
+  },
+  'age.delete': {
+    'FR': 'Supprimer mon compte',
+    'EN': 'Delete my account',
+    'RU': 'Удалить мой аккаунт',
+  },
+  'age.delete_confirm': {
+    'FR': 'Ton compte et toutes ses données seront effacés définitivement.',
+    'EN': 'Your account and all its data will be permanently deleted.',
+    'RU': 'Твой аккаунт и все его данные будут удалены безвозвратно.',
+  },
+  'age.delete_failed': {
+    'FR': 'Suppression impossible. Vérifie ta connexion et réessaie.',
+    'EN': "Couldn't delete. Check your connection and try again.",
+    'RU': 'Не удалось удалить. Проверь соединение и попробуй снова.',
+  },
+  'age.naxci_locked': {
+    'FR': 'Naxçi est disponible à partir de 15 ans. Les leçons et le dictionnaire restent ouverts.',
+    'EN': 'Naxçi is available from age 15. Lessons and the dictionary stay open.',
+    'RU': 'Naxçi доступен с 15 лет. Уроки и словарь остаются открытыми.',
+  },
+
   // ── Signaler une erreur de contenu ────────────────────────────────────
   // CE validés par l'auteur : Ġalat xaam be, Transliteraci, Djadaxiyta,
   // Barkalla xaam qäçna, Goçe, Qiŋ (sans point), Kommentari (tout validé).
@@ -524,7 +579,7 @@ const Map<String, Map<String, String>> _strings = {
     'CE': 'Q̇aylaxalla'
   },
   // Textes longs : CE rédigé en cyrillique, latin Dico3, validé par l'auteur
-  // le 2026-11-21.
+  // le 2026-11-21. Date de naissance et seuil de 15 ans : auteur, 2026-12-19.
   'set.privacy_body': {
     'FR': 'Ce que LinguaCE enregistre :\n'
         '• ton compte (adresse e-mail) et ton profil : pseudo, XP, niveau, '
@@ -532,10 +587,12 @@ const Map<String, Map<String, String>> _strings = {
         '• ta progression dans les leçons ;\n'
         '• ton historique de chat avec Naxçi (efface-le depuis le chat, '
         'icône corbeille) ;\n'
-        '• les erreurs que tu signales.\n\n'
+        '• le mois et l\'année de ta naissance ;\n'
+        '• les erreurs et les réponses que tu signales.\n\n'
         'Tes messages à Naxçi sont transmis à Claude (Anthropic) pour '
         'générer les réponses.\n\n'
-        'Ton pseudo et ton XP apparaissent dans le classement.\n\n'
+        'À partir de 15 ans, ton pseudo et ton XP apparaissent dans le '
+        'classement.\n\n'
         'Langue, thème, niveau et rappels restent sur ton appareil.\n\n'
         'Une question ? Écris-nous sur Discord : discord.gg/fnPmjfttc',
     'EN': 'What LinguaCE stores:\n'
@@ -544,10 +601,11 @@ const Map<String, Map<String, String>> _strings = {
         '• your lesson progress;\n'
         '• your chat history with Naxçi (clear it from the chat, trash '
         'icon);\n'
-        '• the errors you report.\n\n'
+        '• the month and year of your birth;\n'
+        '• the errors and replies you report.\n\n'
         'Your messages to Naxçi are sent to Claude (Anthropic) to generate '
         'the replies.\n\n'
-        'Your username and XP appear on the leaderboard.\n\n'
+        'From age 15, your username and XP appear on the leaderboard.\n\n'
         'Language, theme, level and reminders stay on your device.\n\n'
         'Any question? Reach us on Discord: discord.gg/fnPmjfttc',
     'RU': 'Что хранит LinguaCE:\n'
@@ -555,10 +613,11 @@ const Map<String, Map<String, String>> _strings = {
         'серия, лига;\n'
         '• твой прогресс в уроках;\n'
         '• история чата с Naxçi (её можно удалить в чате, значок корзины);\n'
-        '• ошибки, о которых ты сообщаешь.\n\n'
+        '• месяц и год твоего рождения;\n'
+        '• ошибки и ответы, о которых ты сообщаешь.\n\n'
         'Твои сообщения Naxçi передаются Claude (Anthropic) для создания '
         'ответов.\n\n'
-        'Твоё имя и XP видны в рейтинге.\n\n'
+        'С 15 лет твоё имя и XP видны в рейтинге.\n\n'
         'Язык, тема, уровень и напоминания остаются на твоём устройстве.\n\n'
         'Вопросы? Пиши нам в Discord: discord.gg/fnPmjfttc',
     'CE': 'LinguaCE-s ç̇aġdo:\n'
@@ -567,10 +626,11 @@ const Map<String, Map<String, String>> _strings = {
         '• deşarşkara ẋaŋ progress;\n'
         '• Naxçica xilla ẋaŋ q̇amel (Q̇ameleẋ djadaqa yiş yu, korzinaŋ '
         'ikonka);\n'
+        '• vina butt a, şo a;\n'
         '• aẋ xaam bina ġalataş.\n\n'
         'Naxçiga yazdina ẋaŋ xaamaş Claude-ga (Anthropic) djadaxiyto, '
         'ƶöpaş qolla.\n\n'
-        'Ẋaŋ ċe a, XP a reytingeẋ guş yu.\n\n'
+        '15 şarera düyna, ẋaŋ ċe a, ẋaŋ XP a reytingeẋ goytu.\n\n'
         'Mott, tema, ṫeġa, daga daytar ẋaŋ telefoneẋ düsu.\n\n'
         'Xattar duy? Discord-eẋ yazde txuna: discord.gg/fnPmjfttc',
   },
