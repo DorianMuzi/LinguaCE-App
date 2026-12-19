@@ -514,6 +514,45 @@ const Map<String, Map<String, String>> _strings = {
     'RU': 'Выйти',
     'CE': 'Aravala'
   },
+  // Suppression de compte. CE à fournir par l'auteur (repli sur le FR).
+  'account.delete': {
+    'FR': 'Supprimer mon compte',
+    'EN': 'Delete my account',
+    'RU': 'Удалить аккаунт',
+  },
+  'account.delete_q': {
+    'FR': 'Supprimer ton compte ?',
+    'EN': 'Delete your account?',
+    'RU': 'Удалить аккаунт?',
+  },
+  'account.delete_desc': {
+    'FR': 'Ton compte et tes données sont effacés pour de bon : profil, XP et '
+        'série, progression, historique de chat, mots proposés, signalements '
+        'et, si tu en as fait, tes enregistrements audio. C\'est impossible à '
+        'annuler.',
+    'EN': 'Your account and data are permanently erased: profile, XP and '
+        'streak, progress, chat history, suggested words, reports and, if you '
+        'made any, your audio recordings. This cannot be undone.',
+    'RU': 'Аккаунт и данные будут удалены навсегда: профиль, XP и серия, '
+        'прогресс, история чата, предложенные слова, сообщения об ошибках и, '
+        'если они есть, твои аудиозаписи. Отменить это нельзя.',
+  },
+  'account.delete_ack': {
+    'FR': 'Je comprends que c\'est définitif.',
+    'EN': 'I understand this is permanent.',
+    'RU': 'Я понимаю, что это навсегда.',
+  },
+  'account.delete_failed': {
+    'FR': 'La suppression n\'a pas abouti. Vérifie ta connexion et réessaie.',
+    'EN': 'The deletion did not go through. Check your connection and try '
+        'again.',
+    'RU': 'Не удалось удалить. Проверь подключение и попробуй ещё раз.',
+  },
+  'account.deleted': {
+    'FR': 'Ton compte a été supprimé.',
+    'EN': 'Your account has been deleted.',
+    'RU': 'Твой аккаунт удалён.',
+  },
   'profile.days': {'FR': 'jours', 'EN': 'days', 'RU': 'дней', 'CE': 'de'},
   'profile.day': {'FR': 'jour', 'EN': 'day', 'RU': 'день', 'CE': 'de'},
   // Notification de rappel quotidien (tâche #1) — texte fixé au moment de
@@ -646,11 +685,12 @@ const Map<String, Map<String, String>> _strings = {
         'Mott, tema, ṫeġa, daga daytar ẋaŋ telefoneẋ düsu.\n\n'
         'Xattar duy? Discord-eẋ yazde txuna: discord.gg/fnPmjfttc',
   },
-  // CE à fournir par l'auteur (repli sur le français).
+  // CE de l'auteur (2026-12-19).
   'set.licenses': {
     'FR': 'Licences',
     'EN': 'Licenses',
     'RU': 'Лицензии',
+    'CE': 'Licenzeş',
   },
   'set.help': {
     'FR': 'Aide & Support',

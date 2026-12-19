@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/models.dart';
 
@@ -5,28 +6,47 @@ class ChatService {
   static final _client = Supabase.instance.client;
   static const _limit = 100;
 
-  /// Charge les [_limit] derniers messages de l'utilisateur connecté.
+  /// Date du plus ancien message chargé quand la fenêtre est pleine : des
+  /// messages plus anciens peuvent exister en base, et [replaceHistory] ne
+  /// doit pas les effacer.
+  static DateTime? _windowStart;
+
+  /// Charge les [_limit] derniers messages de l'utilisateur connecté, du plus
+  /// ancien au plus récent.
   static Future<List<ChatMessage>> loadMessages() async {
+    _windowStart = null;
     final user = _client.auth.currentUser;
     if (user == null) return [];
 
     try {
+      // Tri décroissant pour que la limite garde les messages récents.
       final rows = await _client
           .from('chat_messages')
           .select()
           .eq('user_id', user.id)
-          .order('created_at', ascending: true)
+          .order('created_at', ascending: false)
           .limit(_limit);
 
-      return (rows as List).map((r) => ChatMessage(
-            text: r['content'] as String,
-            isUser: r['role'] == 'user',
-            timestamp: DateTime.parse(r['created_at'] as String),
-          )).toList();
+      final messages = messagesFromNewestRows(rows);
+      if (messages.length == _limit) _windowStart = messages.first.timestamp;
+      return messages;
     } catch (_) {
       return []; // Table absente ou erreur réseau → historique vide
     }
   }
+
+  /// Convertit des lignes reçues de la plus récente à la plus ancienne en
+  /// messages dans l'ordre chronologique.
+  @visibleForTesting
+  static List<ChatMessage> messagesFromNewestRows(
+          List<Map<String, dynamic>> rows) =>
+      rows.reversed
+          .map((r) => ChatMessage(
+                text: r['content'] as String,
+                isUser: r['role'] == 'user',
+                timestamp: DateTime.parse(r['created_at'] as String),
+              ))
+          .toList();
 
   /// Persiste un message (fire-and-forget — les erreurs réseau sont ignorées).
   static Future<void> saveMessage(ChatMessage message) async {
@@ -49,14 +69,22 @@ class ChatService {
     final user = _client.auth.currentUser;
     if (user == null) return;
     await _client.from('chat_messages').delete().eq('user_id', user.id);
+    _windowStart = null;
   }
 
-  /// Remplace tout l'historique par [messages] (après édition / régénération).
+  /// Remplace l'historique chargé par [messages] (après édition /
+  /// régénération). Les messages antérieurs à la fenêtre chargée sont gardés.
   static Future<void> replaceHistory(List<ChatMessage> messages) async {
     final user = _client.auth.currentUser;
     if (user == null) return;
     try {
-      await _client.from('chat_messages').delete().eq('user_id', user.id);
+      var deletion =
+          _client.from('chat_messages').delete().eq('user_id', user.id);
+      final start = _windowStart;
+      if (start != null) {
+        deletion = deletion.gte('created_at', start.toUtc().toIso8601String());
+      }
+      await deletion;
       if (messages.isEmpty) return;
       await _client.from('chat_messages').insert(
             messages
@@ -64,7 +92,9 @@ class ChatService {
                       'user_id': user.id,
                       'role': m.isUser ? 'user' : 'assistant',
                       'content': m.text,
-                      'created_at': m.timestamp.toIso8601String(),
+                      // En UTC : une heure locale sans fuseau serait lue
+                      // comme UTC et fausserait l'ordre des messages.
+                      'created_at': m.timestamp.toUtc().toIso8601String(),
                     })
                 .toList(),
           );

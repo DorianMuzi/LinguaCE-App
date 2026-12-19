@@ -12,6 +12,7 @@ import '../services/auth_service.dart';
 import '../services/notification_service.dart';
 import '../services/onboarding_service.dart';
 import '../services/profile_service.dart';
+import '../widgets/delete_account_button.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/script_picker.dart';
 import '../widgets/xp_bar.dart';
@@ -168,6 +169,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  /// Le compte n'existe plus : on arrête les rappels, on oublie la session et
+  /// on revient à l'écran de connexion.
+  Future<void> _afterAccountDeleted() async {
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final message = tr('account.deleted');
+    try {
+      await NotificationService.setEnabled(false);
+    } catch (_) {
+      // Rappels indisponibles : cela ne doit pas bloquer la sortie.
+    }
+    try {
+      await AuthService.signOut();
+    } catch (_) {
+      // Le serveur ne connaît plus ce compte ; la session locale est oubliée.
+    }
+    if (!navigator.mounted) return;
+    navigator.pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const AuthScreen()),
+      (_) => false,
+    );
+    messenger.showSnackBar(SnackBar(content: Text(message)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
@@ -209,6 +234,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     _buildSettingsSection(t),
                     const SizedBox(height: 20),
                     _buildLogoutButton(t),
+                    const SizedBox(height: 12),
+                    DeleteAccountButton(onDeleted: _afterAccountDeleted),
                   ],
                 ),
               ),

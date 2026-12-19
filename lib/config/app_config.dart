@@ -21,6 +21,11 @@ class AppConfig {
   static const supabaseAnonKey =
       String.fromEnvironment('SUPABASE_ANON_KEY');
 
+  /// Bouton « Continuer avec Google », caché tant que ce fournisseur n'est
+  /// pas activé dans Supabase. L'activer : `--dart-define=GOOGLE_SIGN_IN=true`,
+  /// après avoir prévu le lien de retour vers l'application Android.
+  static const googleSignIn = bool.fromEnvironment('GOOGLE_SIGN_IN');
+
   static bool get hasSupabase =>
       supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;
 }

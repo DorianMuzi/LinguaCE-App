@@ -65,3 +65,5 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+# Signature Android (mêmes fichiers que LinguaCE Keyboard) : jamais versionnée.
+keystore.properties

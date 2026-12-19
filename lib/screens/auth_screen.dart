@@ -6,6 +6,7 @@ import '../design/lingua_tokens.dart';
 import '../design/lingua_scale.dart';
 import '../design/lingua_components.dart';
 import '../design/responsive.dart';
+import '../config/app_config.dart';
 import '../i18n/app_strings.dart';
 import '../i18n/locale_controller.dart';
 import 'onboarding_screen.dart';
@@ -280,10 +281,12 @@ class _AuthScreenState extends State<AuthScreen> {
                             ),
                   ),
 
-                  const SizedBox(height: 26),
-                  _buildDivider(t),
-                  const SizedBox(height: 26),
-                  _buildGoogleButton(t),
+                  if (AppConfig.googleSignIn) ...[
+                    const SizedBox(height: 26),
+                    _buildDivider(t),
+                    const SizedBox(height: 26),
+                    _buildGoogleButton(t),
+                  ],
 
                   const SizedBox(height: 40),
                 ],
