@@ -519,11 +519,13 @@ const Map<String, Map<String, String>> _strings = {
     'FR': 'Supprimer mon compte',
     'EN': 'Delete my account',
     'RU': 'Удалить аккаунт',
+    'CE': 'Saŋ djayazdar djadakqa',
   },
   'account.delete_q': {
     'FR': 'Supprimer ton compte ?',
     'EN': 'Delete your account?',
     'RU': 'Удалить аккаунт?',
+    'CE': 'Ẋaŋ akkaunt djayakqiy?',
   },
   'account.delete_desc': {
     'FR': 'Ton compte et tes données sont effacés pour de bon : profil, XP et '
@@ -536,22 +538,26 @@ const Map<String, Map<String, String>> _strings = {
     'RU': 'Аккаунт и данные будут удалены навсегда: профиль, XP и серия, '
         'прогресс, история чата, предложенные слова, сообщения об ошибках и, '
         'если они есть, твои аудиозаписи. Отменить это нельзя.',
+    'CE': 'Ẋaŋ akkaunt a, xaamaş a guttarenna djadayina xir bu: profil, XP a, roġe a, qiam, çataŋ istori, qovdiyna deşnaş, arzaş a, nagaẋ ẋöga däẋneẋ, ẋaŋ audio-djayazdarş a. Iza yuxadakqa yiş yac.',
   },
   'account.delete_ack': {
     'FR': 'Je comprends que c\'est définitif.',
     'EN': 'I understand this is permanent.',
     'RU': 'Я понимаю, что это навсегда.',
+    'CE': 'Suna qeta, iza guttarenna duyla.',
   },
   'account.delete_failed': {
     'FR': 'La suppression n\'a pas abouti. Vérifie ta connexion et réessaie.',
     'EN': 'The deletion did not go through. Check your connection and try '
         'again.',
     'RU': 'Не удалось удалить. Проверь подключение и попробуй ещё раз.',
+    'CE': 'Djadakqa yiş ca xilira. Ẋaŋ üyr talliy, yuxa ẋaƶa.',
   },
   'account.deleted': {
     'FR': 'Ton compte a été supprimé.',
     'EN': 'Your account has been deleted.',
     'RU': 'Твой аккаунт удалён.',
+    'CE': 'Ẋaŋ akkaunt djayäkqina.',
   },
   'profile.days': {'FR': 'jours', 'EN': 'days', 'RU': 'дней', 'CE': 'de'},
   'profile.day': {'FR': 'jour', 'EN': 'day', 'RU': 'день', 'CE': 'de'},
