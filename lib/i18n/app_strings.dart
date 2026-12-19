@@ -331,58 +331,68 @@ const Map<String, Map<String, String>> _strings = {
     'CE': 'Daga daiyta'
   },
   // ── Âge ───────────────────────────────────────────────────────────────
-  // CE à fournir par l'auteur (repli sur le français).
+  // CE de l'auteur (2026-12-19), convertis en latin par le moteur CLS.
   'age.title': {
     'FR': 'Ta date de naissance',
     'EN': 'Your date of birth',
     'RU': 'Дата твоего рождения',
+    'CE': 'Ẋaŋ dünençu dalaraŋ teraẋ',
   },
   'age.why': {
     'FR': "Pour adapter LinguaCE à ton âge. Seuls le mois et l'année sont enregistrés.",
     'EN': 'To adapt LinguaCE to your age. Only the month and year are stored.',
     'RU': 'Чтобы LinguaCE подходила твоему возрасту. Сохраняются только месяц и год.',
+    'CE': 'LinguaCE ẋaŋ xenaca niysa djahotton. Butt a, şo a beŋ dja ca yazdo.',
   },
-  'age.month': {'FR': 'Mois', 'EN': 'Month', 'RU': 'Месяц'},
-  'age.year': {'FR': 'Année', 'EN': 'Year', 'RU': 'Год'},
+  'age.month': {'FR': 'Mois', 'EN': 'Month', 'RU': 'Месяц', 'CE': 'Butt'},
+  'age.year': {'FR': 'Année', 'EN': 'Year', 'RU': 'Год', 'CE': 'Şo'},
   'age.confirm': {
     'FR': 'Né(e) en {m}/{y} ? Cette réponse ne pourra pas être modifiée.',
     'EN': "Born {m}/{y}? You won't be able to change this answer.",
     'RU': 'Дата рождения: {m}/{y}? Этот ответ нельзя будет изменить.',
+    'CE': '{m}/{y} — ẋaŋ teraẋ duy? Hara ƶop xiyca yiş xir yac.',
   },
   'age.error': {
     'FR': 'Enregistrement impossible. Vérifie ta connexion et réessaie.',
     'EN': "Couldn't save. Check your connection and try again.",
     'RU': 'Не удалось сохранить. Проверь соединение и попробуй снова.',
+    'CE': 'Djayazdaŋ yiş ca xilira. Ẋaŋ üyr talliy, yuxa ẋaƶa.',
   },
   'age.blocked_title': {
     'FR': 'À bientôt',
     'EN': 'See you later',
     'RU': 'До встречи',
+    'CE': 'Kestta gur du',
   },
   'age.blocked': {
     'FR': 'LinguaCE est réservée aux personnes de 13 ans et plus.',
     'EN': 'LinguaCE is for people aged 13 and over.',
     'RU': 'LinguaCE предназначена для людей от 13 лет.',
+    'CE': 'LinguaCE 13 şo qäçnaçu a, cul bakqiyçu a naxana lerina yu.',
   },
   'age.delete': {
     'FR': 'Supprimer mon compte',
     'EN': 'Delete my account',
     'RU': 'Удалить мой аккаунт',
+    'CE': 'Saŋ djayazdar djadakqa',
   },
   'age.delete_confirm': {
     'FR': 'Ton compte et toutes ses données seront effacés définitivement.',
     'EN': 'Your account and all its data will be permanently deleted.',
     'RU': 'Твой аккаунт и все его данные будут удалены безвозвратно.',
+    'CE': 'Ẋaŋ djayazdar a, cünaŋ yerrige a xaamaş a guttarenna a djaboxur bu.',
   },
   'age.delete_failed': {
     'FR': 'Suppression impossible. Vérifie ta connexion et réessaie.',
     'EN': "Couldn't delete. Check your connection and try again.",
     'RU': 'Не удалось удалить. Проверь соединение и попробуй снова.',
+    'CE': 'Djadakqa yiş ca xilira. Ẋaŋ üyr talliy, yuxa ẋaƶa.',
   },
   'age.naxci_locked': {
     'FR': 'Naxçi est disponible à partir de 15 ans. Les leçons et le dictionnaire restent ouverts.',
     'EN': 'Naxçi is available from age 15. Lessons and the dictionary stay open.',
     'RU': 'Naxçi доступен с 15 лет. Уроки и словарь остаются открытыми.',
+    'CE': 'Naxçi 15 şarera düyna ṫeqaçaluş yu. Urokaş a, doşam a sẋayillina yüsu.',
   },
 
   // ── Signaler une erreur de contenu ────────────────────────────────────
@@ -408,13 +418,14 @@ const Map<String, Map<String, String>> _strings = {
   },
   'report.cat_other':
       {'FR': 'Autre', 'EN': 'Other', 'RU': 'Другое', 'CE': 'Qiŋ'},
-  // Réponses de Naxçi. CE des deux motifs à fournir par l'auteur (repli FR).
+  // Réponses de Naxçi. CE des deux motifs : auteur, 2026-12-19.
   'report.cat_inappropriate': {
     'FR': 'Contenu inapproprié',
     'EN': 'Inappropriate content',
     'RU': 'Неприемлемый контент',
+    'CE': 'Megar docu çulacam',
   },
-  'report.cat_wrong': {'FR': 'Erreur', 'EN': 'Mistake', 'RU': 'Ошибка'},
+  'report.cat_wrong': {'FR': 'Erreur', 'EN': 'Mistake', 'RU': 'Ошибка', 'CE': 'Ġalat'},
   'report.chat_thanks': {
     'FR': 'Merci ! Ton signalement a été envoyé.',
     'EN': 'Thanks! Your report was sent.',
@@ -553,6 +564,7 @@ const Map<String, Map<String, String>> _strings = {
     'FR': 'L\'écriture dans laquelle Naxçi t\'écrit le tchétchène.',
     'EN': 'The script Naxçi uses to write Chechen to you.',
     'RU': 'Письменность, которой Naxçi пишет тебе по-чеченски.',
+    'CE': 'Naxçi ẋuna noxçiyŋ mott yazbeş yolu yozanaŋ kep.',
   },
   'script.latin': {
     'FR': 'Latin',
@@ -1104,17 +1116,20 @@ const Map<String, Map<String, String>> _strings = {
   'chat.sugg_hello': {
     'FR': 'Comment dit-on bonjour ?',
     'EN': 'How do you say hello?',
-    'RU': 'Как сказать «здравствуйте»?'
+    'RU': 'Как сказать «здравствуйте»?',
+    'CE': 'Noxçiyŋ mattaẋ marşalla muxa xottu?',
   },
   'chat.sugg_intro': {
     'FR': 'Apprends-moi à me présenter',
     'EN': 'Teach me to introduce myself',
-    'RU': 'Научи меня представляться'
+    'RU': 'Научи меня представляться',
+    'CE': 'Saynẋoq̇eẋ diyca jamade',
   },
   'chat.sugg_proverb': {
     'FR': 'Donne-moi un proverbe tchétchène',
     'EN': 'Tell me a Chechen proverb',
-    'RU': 'Расскажи чеченскую пословицу'
+    'RU': 'Расскажи чеченскую пословицу',
+    'CE': 'Noxçiyŋ kica lo suna',
   },
   'chat.copied': {
     'FR': 'Texte copié',
@@ -1178,6 +1193,7 @@ const Map<String, Map<String, String>> _strings = {
     'FR': 'Vérifie ton email pour confirmer ton compte.',
     'EN': 'Check your email to confirm your account.',
     'RU': 'Проверьте почту, чтобы подтвердить аккаунт.',
+    'CE': 'Ẋaŋ djayazdar ṫeç̇aġəyarẋama ẋayŋ poşta ẋaƶa.',
   },
 
   // ── Exercices ─────────────────────────────────────────────────────────────
