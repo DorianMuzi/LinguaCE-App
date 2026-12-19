@@ -646,6 +646,12 @@ const Map<String, Map<String, String>> _strings = {
         'Mott, tema, ṫeġa, daga daytar ẋaŋ telefoneẋ düsu.\n\n'
         'Xattar duy? Discord-eẋ yazde txuna: discord.gg/fnPmjfttc',
   },
+  // CE à fournir par l'auteur (repli sur le français).
+  'set.licenses': {
+    'FR': 'Licences',
+    'EN': 'Licenses',
+    'RU': 'Лицензии',
+  },
   'set.help': {
     'FR': 'Aide & Support',
     'EN': 'Help & Support',

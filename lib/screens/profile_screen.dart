@@ -382,6 +382,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
         chevron(),
         () => _showInfo(tr('set.help'), tr('set.help_body')),
       ),
+      (
+        Icons.article_outlined,
+        tr('set.licenses'),
+        chevron(),
+        () => showLicensePage(
+            context: context, applicationName: 'LinguaCE App'),
+      ),
     ];
     return CopilotCard(
       padding: EdgeInsets.zero,
