@@ -380,7 +380,8 @@ class _ChatScreenState extends State<ChatScreen> {
                   _editMessage(msg);
                 },
               )
-            else
+            // Sans question avant elle (accueil), rien à régénérer.
+            else if (_messages.take(_messages.indexOf(msg)).any((m) => m.isUser))
               ListTile(
                 leading: Icon(Icons.refresh_rounded,
                     color: t.textSecondary, size: 20),
@@ -415,26 +416,28 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _editMessage(ChatMessage msg) {
+    // Pendant qu'une réponse arrive, la liste ne doit pas être raccourcie.
+    if (_isTyping || _streaming) return;
     final idx = _messages.indexOf(msg);
     if (idx < 0) return;
-    final kept = _messages.sublist(0, idx);
+    final removed = _messages.sublist(idx);
     setState(() {
-      _messages = List.from(kept);
+      _messages = _messages.sublist(0, idx);
       _controller.text = msg.text;
       _controller.selection =
           TextSelection.collapsed(offset: msg.text.length);
     });
-    ChatService.replaceHistory(kept);
+    ChatService.deleteFrom(removed);
     _inputFocus.requestFocus();
   }
 
   Future<void> _regenerate(ChatMessage aiMsg) async {
-    if (_isTyping) return;
+    if (_isTyping || _streaming) return;
     final idx = _messages.indexOf(aiMsg);
     if (idx < 0) return;
-    final kept = _messages.sublist(0, idx); // tout avant cette réponse
-    setState(() => _messages = List.from(kept));
-    await ChatService.replaceHistory(kept);
+    final removed = _messages.sublist(idx); // cette réponse et la suite
+    setState(() => _messages = _messages.sublist(0, idx));
+    await ChatService.deleteFrom(removed);
     await _requestReply();
   }
 
