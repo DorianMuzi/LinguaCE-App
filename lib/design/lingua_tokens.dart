@@ -486,8 +486,8 @@ class LinguaPalette {
   static const Color blueTint2 = Color(0xFF2E3219);
 
   // Rose-rouge de Chechen Latin Script : la bande sous les en-têtes.
-  static const Color rose500 = Color(0xFFEC3E66);
-  static const Color rose400 = Color(0xFFF2688A);
+  static const Color rose500 = Color(0xFFD22B35);
+  static const Color rose400 = Color(0xFFE4666D);
 
   // Feu et ornement
   static const Color ember500 = Color(0xFFFF6B35);
