@@ -51,7 +51,7 @@ publics.
 ## Application
 
 Les cas de comportement abusif, harcelant ou autrement inacceptable peuvent
-être signalés aux responsables du projet à l'adresse **moximorth@gmail.com**.
+être signalés aux responsables du projet à l'adresse **linguachechen@gmail.com**.
 Toutes les plaintes seront examinées et feront l'objet d'une enquête rapide
 et équitable. Les responsables s'engagent à respecter la vie privée et la
 sécurité de la personne ayant signalé un incident.

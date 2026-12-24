@@ -11,7 +11,7 @@
 # Le script est idempotent par titre : il saute une issue déjà existante.
 
 $ErrorActionPreference = 'Stop'
-$repo = 'DorianMuzi/LinguaCE'
+$repo = 'LinguaCE/LinguaCE-App'
 
 # S'assure que les labels existent (ignore l'erreur si déjà présents).
 $labels = @(

@@ -75,7 +75,7 @@ class _AppDrawerState extends State<AppDrawer> {
     Navigator.pop(context); // ferme le drawer
     await Clipboard.setData(const ClipboardData(
       text: 'LinguaCE — noxçiyŋ mott jamabe 📚\n'
-          'https://github.com/DorianMuzi/LinguaCE',
+          'https://github.com/LinguaCE/LinguaCE-App',
     ));
     messenger.showSnackBar(SnackBar(
       content: Text(tr('chat.copied'),

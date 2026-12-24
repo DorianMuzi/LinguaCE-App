@@ -6,14 +6,14 @@
 
 **The first AI-powered app for learning the Chechen language.**
 
-[![CI](https://github.com/DorianMuzi/LinguaCE/actions/workflows/ci.yml/badge.svg)](https://github.com/DorianMuzi/LinguaCE/actions/workflows/ci.yml)
+[![CI](https://github.com/LinguaCE/LinguaCE-App/actions/workflows/ci.yml/badge.svg)](https://github.com/LinguaCE/LinguaCE-App/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Flutter](https://img.shields.io/badge/Flutter-3-02569B?logo=flutter)](https://flutter.dev)
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android)](#)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/fnPmjfttc)
 
-[Join Discord](https://discord.gg/fnPmjfttc) · [Open Issues](https://github.com/DorianMuzi/LinguaCE/issues) · [Instagram](https://www.instagram.com/lingua_ce)
+[Join Discord](https://discord.gg/fnPmjfttc) · [Open Issues](https://github.com/LinguaCE/LinguaCE-App/issues) · [Instagram](https://www.instagram.com/lingua_ce)
 
 </div>
 
@@ -100,14 +100,14 @@ We're actively looking for contributors. All roles are volunteer-based and fully
 | Community & Growth Manager | ⚪ Later | Post-launch |
 
 → See full role descriptions in [CONTRIBUTING.md](CONTRIBUTING.md)
-→ Or [open an issue](https://github.com/DorianMuzi/LinguaCE/issues) to introduce yourself
+→ Or [open an issue](https://github.com/LinguaCE/LinguaCE-App/issues) to introduce yourself
 
 ## Getting Started
 
 ```bash
 # Clone the repo
-git clone https://github.com/DorianMuzi/LinguaCE.git
-cd LinguaCE
+git clone https://github.com/LinguaCE/LinguaCE-App.git
+cd LinguaCE-App
 
 # Install dependencies
 flutter pub get
@@ -187,6 +187,6 @@ project.
 
 *The Chechen language must not disappear.*
 
-[Discord](https://discord.gg/fnPmjfttc) · [Instagram](https://www.instagram.com/lingua_ce) · [GitHub Issues](https://github.com/DorianMuzi/LinguaCE/issues)
+[Discord](https://discord.gg/fnPmjfttc) · [Instagram](https://www.instagram.com/lingua_ce) · [GitHub Issues](https://github.com/LinguaCE/LinguaCE-App/issues)
 
 </div>

@@ -3,12 +3,12 @@ import '../models/models.dart';
 
 class MockData {
   static const user = UserModel(
-    name: 'Dorian',
+    name: 'LinguaCE',
     level: 4,
     xp: 2847,
     xpToNext: 3500,
     streak: 12,
-    avatarInitials: 'D',
+    avatarInitials: 'L',
     league: 'loup',
   );
 
@@ -85,8 +85,8 @@ class MockData {
       isCurrentUser: false,
     ),
     LeagueUser(
-      name: 'Dorian',
-      avatarInitials: 'D',
+      name: 'LinguaCE',
+      avatarInitials: 'L',
       avatarColor: Color(0xFFC4922A),
       xp: 2847,
       rank: 2,
