@@ -651,7 +651,7 @@ const Map<String, Map<String, String>> _strings = {
         'À partir de 15 ans, ton pseudo et ton XP apparaissent dans le '
         'classement.\n\n'
         'Langue, thème, niveau et rappels restent sur ton appareil.\n\n'
-        'Une question ? Écris-nous sur Discord : discord.gg/fnPmjfttc',
+        'Une question ? Écris-nous sur Discord : discord.gg/yaAajkzwBe',
     'EN': 'What LinguaCE stores:\n'
         '• your account (email address) and profile: username, XP, level, '
         'streak, league;\n'
@@ -664,7 +664,7 @@ const Map<String, Map<String, String>> _strings = {
         'the replies.\n\n'
         'From age 15, your username and XP appear on the leaderboard.\n\n'
         'Language, theme, level and reminders stay on your device.\n\n'
-        'Any question? Reach us on Discord: discord.gg/fnPmjfttc',
+        'Any question? Reach us on Discord: discord.gg/yaAajkzwBe',
     'RU': 'Что хранит LinguaCE:\n'
         '• твой аккаунт (адрес эл. почты) и профиль: имя, XP, уровень, '
         'серия, лига;\n'
@@ -676,7 +676,7 @@ const Map<String, Map<String, String>> _strings = {
         'ответов.\n\n'
         'С 15 лет твоё имя и XP видны в рейтинге.\n\n'
         'Язык, тема, уровень и напоминания остаются на твоём устройстве.\n\n'
-        'Вопросы? Пиши нам в Discord: discord.gg/fnPmjfttc',
+        'Вопросы? Пиши нам в Discord: discord.gg/yaAajkzwBe',
     'CE': 'LinguaCE-s ç̇aġdo:\n'
         '• ẋaŋ akkaunt (elektronni poşt) a, ẋaŋ profil a: ċe, XP, ṫeġa, '
         'roġ, liga;\n'
@@ -689,7 +689,7 @@ const Map<String, Map<String, String>> _strings = {
         'ƶöpaş qolla.\n\n'
         '15 şarera düyna, ẋaŋ ċe a, ẋaŋ XP a reytingeẋ goytu.\n\n'
         'Mott, tema, ṫeġa, daga daytar ẋaŋ telefoneẋ düsu.\n\n'
-        'Xattar duy? Discord-eẋ yazde txuna: discord.gg/fnPmjfttc',
+        'Xattar duy? Discord-eẋ yazde txuna: discord.gg/yaAajkzwBe',
   },
   // CE de l'auteur (2026-12-19).
   'set.licenses': {
@@ -710,25 +710,25 @@ const Map<String, Map<String, String>> _strings = {
         'Un mot mal traduit ou mal transcrit ? Dans une leçon, touche le '
         'drapeau pour le signaler.\n\n'
         'Un bug, une idée ? Rejoins la communauté :\n'
-        'Discord : discord.gg/fnPmjfttc\n'
+        'Discord : discord.gg/yaAajkzwBe\n'
         'Instagram : @lingua_ce',
     'EN': 'A question about Chechen? Ask Naxçi in the Chat tab.\n\n'
         'A word badly translated or transliterated? In a lesson, tap the '
         'flag to report it.\n\n'
         'A bug, an idea? Join the community:\n'
-        'Discord: discord.gg/fnPmjfttc\n'
+        'Discord: discord.gg/yaAajkzwBe\n'
         'Instagram: @lingua_ce',
     'RU': 'Вопрос о чеченском? Задай его Naxçi во вкладке «Чат».\n\n'
         'Слово переведено или транслитерировано неверно? В уроке нажми на '
         'флажок, чтобы сообщить.\n\n'
         'Ошибка, идея? Присоединяйся к сообществу:\n'
-        'Discord: discord.gg/fnPmjfttc\n'
+        'Discord: discord.gg/yaAajkzwBe\n'
         'Instagram: @lingua_ce',
     'CE': 'Noxçiyŋ mattax xattar duy? Naxçiga xatta, «Q̇amel» deq̇eẋ.\n\n'
         'Doş niysa ca goçdina ya ca yazdina? Deşareẋ bayraq ṫetajae, '
         'xaam be.\n\n'
         'Ġalat, kerla oyla? Txaŋ yuq̇aralle djaqeta:\n'
-        'Discord: discord.gg/fnPmjfttc\n'
+        'Discord: discord.gg/yaAajkzwBe\n'
         'Instagram: @lingua_ce',
   },
 

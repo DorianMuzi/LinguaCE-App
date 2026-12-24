@@ -19,7 +19,7 @@ void main() {
       final entry = debugAppStrings[key]!;
       expect(entry['CE'], isNotNull, reason: key);
       expect(entry['CE'], isNot(entry['FR']), reason: key);
-      expect(entry['CE'], contains('discord.gg/fnPmjfttc'), reason: key);
+      expect(entry['CE'], contains('discord.gg/yaAajkzwBe'), reason: key);
     }
   });
 }
